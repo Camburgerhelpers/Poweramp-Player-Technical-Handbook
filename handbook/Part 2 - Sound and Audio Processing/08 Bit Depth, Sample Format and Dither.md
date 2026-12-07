@@ -3,9 +3,9 @@ title: "Bit Depth, Sample Format and Dither"
 chapter: 8
 part: "2 — Sound and Audio Processing"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -27,7 +27,7 @@ Sample rate fixes how often the signal is sampled. Sample format and bit depth f
 | Sample Format <sup>non-persistent</sup> | `sample_fmt` | List | Not declared | Options populated at runtime | — |
 | Float32 Sample Format <sup>non-persistent</sup> | `float` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 - **Sample Format** is “The sample format Poweramp uses for the output”. Like Sample Rate, its choices are filled in at runtime from the driver and device. A companion information row (`sample_bits_static`) shows the format when it cannot be changed.
@@ -41,7 +41,7 @@ The system can still cap the format. The APK warns that DVC on some devices, and
 |---|---|---|---|---|---|
 | Dither | `dither` | List | `0` → None (fastest)† | None (fastest); Rectangular (fast); Triangular (fast); Triangular with high pass (fast); F-weighted noise shaping (slow); Modified-e-weighted noise shaping (slow); Improved-e-weighted noise shaping (slow); Shibata noise shaping (slow); Low shibata noise shaping (slow) (positional†) | — |
 
-*Source: APK build 1031 settings XML — reference: [Resampler Settings](../Appendices/Settings%20Reference/Resampler%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Resampler Settings](../Appendices/Settings%20Reference/Resampler%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 - **None (fastest)**
@@ -78,7 +78,7 @@ Dither changes sample values. Perfect Bit Perfect (“no DSP”) implies none is
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** keys, the nine dither labels, the declared default value `0` (its option is inferred, †) and the driver-override note; the runtime population of format lists.
 - **GENERAL PRINCIPLE:** dither theory, noise shaping, and the libswresample correspondence.
 - **RUNTIME VERIFICATION REQUIRED:** the formats offered per driver and device, the effect of Float32 alongside Sample Format, and which drivers override dither.

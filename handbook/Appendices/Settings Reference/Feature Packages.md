@@ -3,9 +3,9 @@ title: "Feature Packages"
 screen_id: "feature_packages"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -45,7 +45,7 @@ Feature Package purchase, Uberpatron badges, the option to move Feature Packages
 
 ## Entry details
 
-**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1038. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
 
 ### 1. (untitled isPriceReduced)
 
@@ -94,7 +94,7 @@ Feature Package purchase, Uberpatron badges, the option to move Feature Packages
 
 ## Screen-level evidence notes
 
-- `fp1` is the single Feature Package purchase control declared in build 1031; its contents and price are runtime/storefront data.
+- `fp1` is the single Feature Package purchase control declared in build 1038; its contents and price are runtime/storefront data.
 - Nine settings across the inventoried screens carry `app:featurePack="1"` (see Chapter 36 for the list).
 
 ---

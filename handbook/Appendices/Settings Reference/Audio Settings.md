@@ -3,9 +3,9 @@ title: "Audio Settings"
 screen_id: "audio"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -44,7 +44,7 @@ The Audio hub. It links to every audio sub-screen and exposes the Audio Info dia
 
 ## Entry details
 
-**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1038. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
 
 ### 1. Audio Info
 
@@ -118,6 +118,8 @@ The Audio hub. It links to every audio sub-screen and exposes the Audio Info dia
 - **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
 
 ## Screen-level evidence notes
+
+- **RESEARCH SUPPORTED:** Audio Info’s Processing and ReplayGain readouts and the Audio Analysis entry point are developer-reported. See Chapter 02 for interpretation limits.
 
 - `audio_info` is a `PreferenceScreen` whose content is generated at runtime. Its summary says the same information is available by long-pressing the small meta info on the Main and Equalizer screens.
 - The Equalizer settings screen (`audio_equ`) is not linked from this hub in the XML.

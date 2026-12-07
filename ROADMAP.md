@@ -21,13 +21,12 @@ This is a planning document, not a release schedule. Work is ordered by evidence
 - Replace assumptions about preference value mappings with direct evidence where available.
 - Improve explanations of DVC, ReplayGain, EQ, sample-rate conversion, and Bluetooth audio.
 
-## Separate version track — Poweramp Player build 1035
+## Poweramp Player build 1038 (v0.1.0-alpha.2)
 
-- Obtain and examine authoritative build-1035 evidence.
-- Compare relevant settings, resources, defaults, and behavior with build 1031.
-- Identify additions, removals, and changed descriptions without silently rewriting the historical baseline.
-- Add Android 17 / Bluetooth observations only where actually tested or officially documented.
-- Publish an explicitly versioned update **after** that comparison is complete.
+- [x] Compare the declared settings against the build 1031 baseline. The evidence comes from `build-1038-bundle-play-mod1` (versionCode `1038009`). Universal-build parity is unverified.
+- [x] Prepare a draft with the 20 added keys and 13 changed keys plus attributed changelog notes.
+- [x] Review the candidate and document deferred device claims. Follow up on remaining brief excerpts in [issue #2](https://github.com/Camburgerhelpers/Poweramp-Player-Technical-Handbook/issues/2).
+- [x] Obtain owner approval before publication.
 
 ## Possible future additions
 

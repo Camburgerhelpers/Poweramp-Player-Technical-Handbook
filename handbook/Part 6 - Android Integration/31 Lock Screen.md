@@ -3,9 +3,9 @@ title: "Lock Screen"
 chapter: 31
 part: "6 — Android Integration"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -29,7 +29,7 @@ There are two different lock-screen experiences. The **Android lock screen** sho
 | Show Default Image | `ls_default_aa` | Switch | Off | — | — |
 | Buttons | `buttons` | Link | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md).*
 
 
 - **Album Art** (on by default): album art may appear on the Android lock screen and affect Android Auto, depending on firmware.
@@ -38,6 +38,8 @@ There are two different lock-screen experiences. The **Android lock screen** sho
 - **Buttons** opens the media action buttons ([Chapter 30 — Notifications and Media Buttons](30%20Notifications%20and%20Media%20Buttons.md)).
 
 Related, on the Album Art screen: **Send High Resolution Album Art** sends high-resolution art to the lock screen, widgets and other media consumers, and “Lock Screen ➔ Blur has priority over this option” ([Chapter 27 — Album Art and Backgrounds](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)).
+
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The developer lists cover-screen widgets for Samsung Flip devices. Confirm available controls and artwork on a compatible phone.
 
 ## Poweramp lock screen
 
@@ -49,7 +51,7 @@ Related, on the Album Art screen: **Send High Resolution Album Art** sends high-
 | Direct Unlock | `direct_unlock` | Switch | Off | — | Show On Lock Screen (`ls_enable`) |
 | Open App Settings <sup>non-persistent</sup> | `ls_app_settings` | Action | — | — | Show On Lock Screen (`ls_enable`) |
 
-*Source: APK build 1031 settings XML — reference: [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md).*
 
 
 - **Show On Lock Screen** (off by default): the player can overlay the system lock screen during playback, but sensitive actions invoke the device lock screen.

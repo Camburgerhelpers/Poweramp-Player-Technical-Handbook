@@ -3,9 +3,9 @@ title: "Backup, Restore and Maintenance"
 chapter: 35
 part: "7 — Maintenance and Support"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -44,10 +44,10 @@ settings_screens:
 | Export Settings/Data <sup>non-persistent</sup> | `settings_export` | Action | — | — | — |
 | Import Settings/Data <sup>non-persistent</sup> | `settings_import` | Action | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md).*
+*Source: APK build 1038 settings XML — reference: [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md).*
 
 
-These two actions on the main Settings menu provide settings export and import in build 1031; whole-configuration coverage is unverified. **RUNTIME VERIFICATION REQUIRED:** the XML declares no description, so the file format, the location, and whether the export includes equalizer presets, the library database, playlists, ratings, play statistics or per-output settings are not established by the evidence. Treat the export as a settings backup until you have confirmed more on your device.
+These two actions on the main Settings menu provide settings export and import in build 1038; whole-configuration coverage is unverified. **RUNTIME VERIFICATION REQUIRED:** the XML declares no description, so the file format, the location, and whether the export includes equalizer presets, the library database, playlists, ratings, play statistics or per-output settings are not established by the evidence. Treat the export as a settings backup until you have confirmed more on your device.
 
 > [!WARNING]
 > **Import may overwrite your current settings.**
@@ -59,6 +59,8 @@ Recommended practice:
 2. Copy the exported file off the device.
 3. Export playlists separately with **Export Poweramp Playlists** ([Chapter 20 — Playlists and the Queue](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)).
 4. After importing, check a few key settings (output driver, DVC, ReplayGain) before you trust the result.
+
+**Save Settings More Often** is declared off. The app describes more frequent writes as a way to retain more recent changes after abrupt termination. What gets saved, the interval, the write and battery cost, and restoration after restart need testing. Keep using exports separately.
 
 ## Restore Defaults
 
@@ -100,7 +102,7 @@ Related: **Remove Playlist Entries On Track Deletion** decides whether deleting 
 | Full Rescan <sup>non-persistent</sup> | `erase_and_rescan` | Action | — | — | — |
 | Full Presets Rescan <sup>non-persistent</sup> | `vis_full_rescan` | Action | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Storage and Maintenance](../Appendices/Settings%20Reference/Storage%20and%20Maintenance.md).*
+*Source: APK build 1038 settings XML — reference: [Storage and Maintenance](../Appendices/Settings%20Reference/Storage%20and%20Maintenance.md).*
 
 
 The `space` screen groups three space-related actions that also exist on their home screens. No inventoried screen links to it, so how it is opened is not declared. **RUNTIME VERIFICATION REQUIRED.**
@@ -124,6 +126,8 @@ The `space` screen groups three space-related actions that also exist on their h
 3. **Test:** use the same track, the same output and a safe volume.
 4. **Keep or revert:** revert immediately if the change didn't help. Don't stack unproven changes.
 5. **Escalate gradually:** individual setting → consider Restore Defaults (placement verified on 31 screens; reset scope unverified, RV-002; record working settings first) → Import a known-good export (after exporting the current state to a separate file, because Import may overwrite it; replacement versus merge and per-output restoration remain unverified, RV-056).
+
+To test **Wait For Storage**, use a separate profile and an expendable test source. The app description says 45 seconds. Check actual timing and whether it resumes when that source appears late.
 
 ## Evidence and limitations
 

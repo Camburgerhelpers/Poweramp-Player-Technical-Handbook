@@ -3,9 +3,9 @@ title: "Theme Settings"
 screen_id: "ui_theme"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -51,6 +51,8 @@ Built-in and third-party skin lists.
 - **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
 
 ## Screen-level evidence notes
+
+- **RESEARCH SUPPORTED:** Blended and Blended Lists are developer-reported built-in skin choices. Confirm available layouts and orientation on a device.
 
 - Only the two skin-list categories are declared; skins and per-skin options (Pro Buttons, Static Seekbar, as named in the Skin summary on `ui`) are runtime content.
 

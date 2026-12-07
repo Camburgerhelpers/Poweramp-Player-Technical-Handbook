@@ -3,9 +3,9 @@ title: "Troubleshooting Guide"
 chapter: 38
 part: "7 — Maintenance and Support"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -16,7 +16,7 @@ settings_screens:
 
 # 38. Troubleshooting Guide
 
-This guide is organised by **symptom**. Each entry lists the settings to check, in the order most likely to help, and points to the chapter with the full explanation. Every step uses the in-app setting names from build 1031.
+This guide is organised by **symptom**. Each entry lists the settings to check, in the order most likely to help, and points to the chapter with the full explanation. Every step uses the in-app setting names from build 1038.
 
 ## Before you start
 
@@ -80,6 +80,10 @@ This guide is organised by **symptom**. Each entry lists the settings to check, 
 | Chromecast interrupted by phone notifications | **Ignore Audio Focus** on the Chromecast output | [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md) |
 | Chromecast receiver shows no cover | **Force Send Album Art** | [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md) |
 | Casting stops when the phone sleeps | background measures in [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) | [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md) |
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): For Android 17 AAC/SBC silence with DVC, the developer reports a compensation workaround on affected builds. Confirm the exact app, OS, codec and observed compensation state before treating it as applicable.
+
+Check the wired output profile shown by the device. The DAP-specific 3.5/4.4 mm label occurs in both sampled builds.
 
 ## E. Library and metadata
 

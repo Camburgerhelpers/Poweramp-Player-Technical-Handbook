@@ -109,3 +109,9 @@ The version 1.0.0 changes from the candidate drafts follow.
 | 36 | [36 Purchases and Feature Packages](Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) | 240 lines, source-derived draft | 1119 | Rewritten: a storefront table, purchase methods, choosing the right restore row, Feature Packages with the nine marked settings, and the three Purchase FAQ entries consolidated. |
 | 37 | [37 About, Updates and Support](Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) | 68 lines, source-derived draft | 907 | Expanded from two misassigned entries to the complete About and Get Support screens, updates, crash reports, a diagnostic toolbox, and a support-request checklist. The website purchase row moved to Ch. 36. |
 | 38 | [38 Troubleshooting Guide](Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md) | 174 lines, source-derived draft | 2448 | Rebuilt by symptom (sections A–G) from per-topic lists; duplicates merged; every step uses in-app names and links to its chapter. |
+
+## v0.1.0-alpha.2 draft (2026-12-05)
+
+- Updated the current evidence baseline to build-1038-bundle-play-mod1 (versionCode 1038009). The build 1031 extraction remains historical.
+- Reconciled 42 screens and 520 declarations with the 472-key index. Documented 20 added keys and 13 changed keys, plus attributed changelog context.
+- Retained RV-001–RV-059 and recorded RV-060–RV-086 as open. See the [Release Notes — v0.1.0-alpha.2](RELEASE-NOTES-v0.1.0-alpha.2.md).

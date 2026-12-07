@@ -3,9 +3,9 @@ title: "ReplayGain and Loudness Normalization"
 chapter: 5
 part: "2 — Sound and Audio Processing"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -17,7 +17,7 @@ settings_screens:
 
 # 05. ReplayGain and Loudness Normalization
 
-ReplayGain evens out loudness differences between tracks and albums by applying a playback gain computed in advance and stored in the file's tags. The audio data in the file is not rewritten. Poweramp Player build 1031 exposes four ReplayGain settings: mode, source, a preamp, and a separate preamp for files that carry no ReplayGain information.
+ReplayGain evens out loudness differences between tracks and albums by applying a playback gain computed in advance and stored in the file's tags. The audio data in the file is not rewritten. Poweramp Player build 1038 exposes four ReplayGain settings: mode, source, a preamp, and a separate preamp for files that carry no ReplayGain information.
 
 ## The settings
 
@@ -28,7 +28,7 @@ ReplayGain evens out loudness differences between tracks and albums by applying 
 | RG preamp | `rg_preamp_mb` | Knob | 0.0 dB (`0`) | −16.0 dB to 16.0 dB, step 0.1 dB | — |
 | Preamp for songs without RG info | `rg_default_mb` | Knob | 0.0 dB (`0`) | −16.0 dB to 16.0 dB, step 0.1 dB | — |
 
-*Source: APK build 1031 settings XML — reference: [ReplayGain Settings](../Appendices/Settings%20Reference/ReplayGain%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [ReplayGain Settings](../Appendices/Settings%20Reference/ReplayGain%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 **APK VERIFIED:** the option labels, which come from the APK string resources. **RESEARCH SUPPORTED (†), not verified:** the meaning of the declared default `0`. If the stored values follow option position, a fresh configuration has ReplayGain **off** (“Don't apply”) with **Album** as the source. Check both settings on your device before relying on that.
@@ -69,6 +69,8 @@ ReplayGain needs tags written by a tagging or analysis tool. **GENERAL PRINCIPLE
 - **Bit-perfect output.** Any non-zero gain changes the samples. Perfect Bit Perfect is described as having “no DSP, no software volume control”. **RUNTIME VERIFICATION REQUIRED:** whether ReplayGain is skipped in that mode. See [Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md).
 - **Not a compressor.** ReplayGain applies one static gain per track or album. Dynamics inside the track are unchanged.
 
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports that Audio Info shows the ReplayGain applied during playback. Verify the displayed value with a controlled track. Peak limiting, the processing path and changes to tags require separate evidence.
+
 ## Recommended starting points
 
 | Listening style | Mode | Source | Notes |
@@ -80,7 +82,7 @@ ReplayGain needs tags written by a tagging or analysis tool. **GENERAL PRINCIPLE
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** keys, labels, ranges, steps and declared defaults.
 - **GENERAL PRINCIPLE:** ReplayGain reference levels, tag fields, peak protection.
 - **RUNTIME VERIFICATION REQUIRED:** the peak-handling mechanism, fallback when tags are missing, the scope of the untagged preamp, supported tag formats, and behaviour under Perfect Bit Perfect.

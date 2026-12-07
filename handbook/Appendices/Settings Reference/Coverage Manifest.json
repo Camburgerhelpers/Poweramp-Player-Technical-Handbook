@@ -1,12 +1,12 @@
 {
  "application": "Poweramp Player",
- "apk_build": 1031,
- "edition": "v0.1.0-alpha.1",
- "content_build_date": "2026-10-21",
+ "apk_build": 1038,
+ "edition": "v0.1.0-alpha.2",
+ "content_build_date": "2026-12-05",
  "release_prep_date": "2026-11-04",
  "publication_status": "Unofficial community alpha — technical verification ongoing",
  "affiliation": "Unofficial; not affiliated with or endorsed by the Poweramp developer",
- "evidence_note": "Generated from settings resources extracted from APK build 1031 during research. Those resources are not distributed with the handbook. Positional (†) values are unverified inferences.",
+ "evidence_note": "Build 1031 research carried forward by comparing decoded settings from build-1038-bundle-play-mod1 (versionCode 1038009). Universal-build parity is unverified. The source resources are not distributed. Positional (†) values are unverified inferences.",
  "screens": {
   "aa": {
    "reference_page": "Album Art Settings.md",
@@ -438,6 +438,70 @@
       "xml/aa_bg.xml"
      ],
      "chapters": [
+      27
+     ]
+    },
+    {
+     "key": "list_aa_blur_mult",
+     "title": "List Background Blur",
+     "type": "SeekbarPreference",
+     "classification": "adjustable",
+     "declared_default": null,
+     "dependency": "list_aa_blur_enabled",
+     "sources": [
+      "xml-v22/aa_bg.xml",
+      "xml/aa_bg.xml"
+     ],
+     "chapters": [
+      19,
+      27
+     ]
+    },
+    {
+     "key": "list_aa_blur_scale_mult",
+     "title": "List Background Details",
+     "type": "SeekbarPreference",
+     "classification": "adjustable",
+     "declared_default": null,
+     "dependency": "list_aa_blur_enabled",
+     "sources": [
+      "xml-v22/aa_bg.xml",
+      "xml/aa_bg.xml"
+     ],
+     "chapters": [
+      19,
+      27
+     ]
+    },
+    {
+     "key": "list_aa_blur_intensity_mult",
+     "title": "List Background Intensity",
+     "type": "SeekbarPreference",
+     "classification": "adjustable",
+     "declared_default": null,
+     "dependency": "list_aa_blur_enabled",
+     "sources": [
+      "xml-v22/aa_bg.xml",
+      "xml/aa_bg.xml"
+     ],
+     "chapters": [
+      19,
+      27
+     ]
+    },
+    {
+     "key": "list_aa_blur_saturation_mult",
+     "title": "List Background Saturation",
+     "type": "SeekbarPreference",
+     "classification": "adjustable",
+     "declared_default": null,
+     "dependency": "list_aa_blur_enabled",
+     "sources": [
+      "xml-v22/aa_bg.xml",
+      "xml/aa_bg.xml"
+     ],
+     "chapters": [
+      19,
       27
      ]
     },
@@ -916,6 +980,71 @@
      ],
      "chapters": [
       3
+     ]
+    },
+    {
+     "key": "no_dvc_bt_absvol_shizuku_hint",
+     "title": "",
+     "type": "RawTextPreference",
+     "classification": "informational_or_dynamic",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_dvc.xml",
+      "xml/audio_dvc.xml"
+     ],
+     "chapters": [
+      3,
+      14
+     ]
+    },
+    {
+     "key": "peq_shizuku_absvol",
+     "title": "Allow DVC via Shizuku",
+     "type": "MultilineSwitchPreference",
+     "classification": "toggle",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_dvc.xml",
+      "xml/audio_dvc.xml"
+     ],
+     "chapters": [
+      3,
+      14,
+      34
+     ]
+    },
+    {
+     "key": "peq_shizuku_absvol_static",
+     "title": "",
+     "type": "RawTextPreference",
+     "classification": "informational_or_dynamic",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_dvc.xml",
+      "xml/audio_dvc.xml"
+     ],
+     "chapters": [
+      3,
+      14
+     ]
+    },
+    {
+     "key": "peq_shizuku_absvol_hint",
+     "title": "",
+     "type": "RawTextPreference",
+     "classification": "informational_or_dynamic",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_dvc.xml",
+      "xml/audio_dvc.xml"
+     ],
+     "chapters": [
+      3,
+      14
      ]
     },
     {
@@ -1791,6 +1920,23 @@
      ]
     },
     {
+     "key": "dsd_remaster_gain_mb",
+     "title": "DSD Remaster Gain",
+     "type": "RoundKnobPreference",
+     "classification": "adjustable",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_output_device_opts.xml",
+      "xml/audio_output_device_opts.xml"
+     ],
+     "chapters": [
+      10,
+      12,
+      13
+     ]
+    },
+    {
      "key": "perfect_bit_perfect",
      "title": "Perfect Bit Perfect",
      "type": "TagListPreference",
@@ -1894,6 +2040,39 @@
      ],
      "chapters": [
       3
+     ]
+    },
+    {
+     "key": "restore_hw_volume",
+     "title": "Restore Hardware Volume On Release",
+     "type": "MultilineSwitchPreference",
+     "classification": "toggle",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_output_device_opts.xml",
+      "xml/audio_output_device_opts.xml"
+     ],
+     "chapters": [
+      3,
+      12,
+      13
+     ]
+    },
+    {
+     "key": "restore_hw_volume_hint",
+     "title": "",
+     "type": "RawTextPreference",
+     "classification": "informational_or_dynamic",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_output_device_opts.xml",
+      "xml/audio_output_device_opts.xml"
+     ],
+     "chapters": [
+      3,
+      13
      ]
     },
     {
@@ -2146,6 +2325,55 @@
       "xml/audio_output_device_opts.xml"
      ],
      "chapters": []
+    },
+    {
+     "key": "shizuku_absvol",
+     "title": "Allow DVC via Shizuku",
+     "type": "MultilineSwitchPreference",
+     "classification": "toggle",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_output_device_opts.xml",
+      "xml/audio_output_device_opts.xml"
+     ],
+     "chapters": [
+      3,
+      12,
+      14
+     ]
+    },
+    {
+     "key": "shizuku_absvol_static",
+     "title": "",
+     "type": "RawTextPreference",
+     "classification": "informational_or_dynamic",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_output_device_opts.xml",
+      "xml/audio_output_device_opts.xml"
+     ],
+     "chapters": [
+      3,
+      14
+     ]
+    },
+    {
+     "key": "shizuku_absvol_hint",
+     "title": "",
+     "type": "RawTextPreference",
+     "classification": "informational_or_dynamic",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_output_device_opts.xml",
+      "xml/audio_output_device_opts.xml"
+     ],
+     "chapters": [
+      3,
+      14
+     ]
     },
     {
      "key": "no_headroom",
@@ -2596,6 +2824,21 @@
      "type": "RoundKnobPreference",
      "classification": "adjustable",
      "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/audio_tweaks.xml",
+      "xml/audio_tweaks.xml"
+     ],
+     "chapters": [
+      24
+     ]
+    },
+    {
+     "key": "mod_interpolation",
+     "title": "Tracker Decoder Interpolation",
+     "type": "TagListPreference",
+     "classification": "adjustable",
+     "declared_default": "0",
      "dependency": null,
      "sources": [
       "xml-v22/audio_tweaks.xml",
@@ -5169,6 +5412,23 @@
      "chapters": []
     },
     {
+     "key": "save_prefs_more_often",
+     "title": "Save Settings More Often",
+     "type": "MultilineSwitchPreference",
+     "classification": "toggle",
+     "declared_default": "false",
+     "dependency": null,
+     "sources": [
+      "xml-v22/misc.xml",
+      "xml/misc.xml"
+     ],
+     "chapters": [
+      32,
+      34,
+      35
+     ]
+    },
+    {
      "key": "send_metachanged",
      "title": "Metachanged Intent",
      "type": "MultilineSwitchPreference",
@@ -5392,6 +5652,23 @@
      ],
      "chapters": [
       17
+     ]
+    },
+    {
+     "key": "_long_volume_shizuku_grant",
+     "title": "Grant via Shizuku",
+     "type": "ProgressPreference",
+     "classification": "other",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/misc.xml",
+      "xml/misc.xml"
+     ],
+     "chapters": [
+      3,
+      17,
+      34
      ]
     },
     {
@@ -6307,6 +6584,22 @@
      "type": "TagListPreference",
      "classification": "adjustable",
      "declared_default": "false",
+     "dependency": null,
+     "sources": [
+      "xml-v22/ui.xml",
+      "xml/ui.xml"
+     ],
+     "chapters": [
+      25,
+      36
+     ]
+    },
+    {
+     "key": "ui_scale",
+     "title": "UI Scale",
+     "type": "SeekbarPreference",
+     "classification": "adjustable",
+     "declared_default": "100",
      "dependency": null,
      "sources": [
       "xml-v22/ui.xml",
@@ -7326,12 +7619,27 @@
      ]
     },
     {
+     "key": "vis_panel_visible",
+     "title": "Show Top Visualization Panel",
+     "type": "MultilineSwitchPreference",
+     "classification": "toggle",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/vis.xml",
+      "xml/vis.xml"
+     ],
+     "chapters": [
+      29
+     ]
+    },
+    {
      "key": "vis_panel_faded_alpha",
      "title": "Top Visualization Panel Opacity",
      "type": "SeekbarPreference",
      "classification": "adjustable",
      "declared_default": "60",
-     "dependency": null,
+     "dependency": "vis_panel_visible",
      "sources": [
       "xml-v22/vis.xml",
       "xml/vis.xml"
@@ -7367,6 +7675,22 @@
       "xml/vis.xml"
      ],
      "chapters": [
+      29
+     ]
+    },
+    {
+     "key": "vis_keep_screen",
+     "title": "Keep Screen On",
+     "type": "MultilineSwitchPreference",
+     "classification": "toggle",
+     "declared_default": null,
+     "dependency": null,
+     "sources": [
+      "xml-v22/vis.xml",
+      "xml/vis.xml"
+     ],
+     "chapters": [
+      25,
       29
      ]
     },
@@ -7581,7 +7905,7 @@
     },
     {
      "key": "milk_hide_unliked",
-     "title": "Hide Unliked Presets",
+     "title": "Hide Disliked Presets",
      "type": "MultilineSwitchPreference",
      "classification": "toggle",
      "declared_default": "false",

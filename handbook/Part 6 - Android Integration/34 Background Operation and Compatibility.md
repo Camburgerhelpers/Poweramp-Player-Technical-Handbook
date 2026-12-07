@@ -3,9 +3,9 @@ title: "Background Operation and Compatibility"
 chapter: 34
 part: "6 — Android Integration"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -24,7 +24,7 @@ settings_screens:
 
 # 34. Background Operation and Compatibility
 
-Android aggressively limits background apps to save battery, and device makers often go further. A music player has to keep playing with the screen off, survive memory pressure, and come back reliably. Build 1031 contains several settings that help with this, plus a set of experimental and compatibility switches for particular devices and Android versions. This chapter puts them in a sensible order: system settings first, Poweramp workarounds second.
+Android aggressively limits background apps to save battery, and device makers often go further. A music player has to keep playing with the screen off, survive memory pressure, and come back reliably. Build 1038 contains several settings that help with this, plus a set of experimental and compatibility switches for particular devices and Android versions. This chapter puts them in a sensible order: system settings first, Poweramp workarounds second.
 
 ## Step 1: let Android run Poweramp in the background
 
@@ -42,7 +42,7 @@ The main Settings menu can show two runtime warnings, `manage_app_warn` and `per
 | Use Wakelock | `use_wakelock` | Switch | Not declared | — | — |
 | Play silence in background <sup>non-persistent</sup> | `play_silence_in_background` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 - **Keep Service:** “Poweramp player service won't be unloaded when in idle” “On Android 8+ this option works reliable only with the active notification”.
@@ -61,7 +61,7 @@ Apply them in that order and stop when the problem is solved. Each later step co
 | Emulate Media Stream (for Hi-Res output) | `use_stream3_player` | Switch | Off | — | — |
 | Pause on Screen Off <sup>Experiment</sup> | `pause_on_screen_off` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md), [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md), [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
 
 
 - **Force Audio On Audio Focus Change:** “Enable this if audio stops after notifications” ([Chapter 16 — Calls, Notifications and Interruptions](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)).
@@ -79,7 +79,7 @@ Apply them in that order and stop when the problem is solved. Each later step co
 | Override Region | `override_region` | Switch | Off | — | — |
 | Load custom .so library <sup>Experiment, non-persistent</sup> | `load_user_so` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md), [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md), [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
 
 
 | Setting | What the APK says | Notes |
@@ -95,9 +95,15 @@ Apply them in that order and stop when the problem is solved. Each later step co
 > **Experimental and undocumented switches**
 > **Load custom .so library**, **Override Region**, **Apply OP High Framerate** and **Pause on Screen Off** either carry the APK's “Experiment” marker or have no description. Change them only with a specific reason, one at a time, and note the original values first. **Load custom .so library** loads native code into Poweramp: never point it at a library from an untrusted source.
 
+The experimental Shizuku controls cover two different features: DVC with Bluetooth Absolute Volume (Chapter 03) and permission for volume-key track shortcuts (Chapter 17). The supported device combinations remain open.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports Android 17 fixes involving DVC with AAC or SBC, including Samsung One UI 9.0. No particular device is guaranteed to exhibit the same trigger or recovery.
+
 ## Shutdown handling
 
 **Shutdown Intent** lets Poweramp pause and save its state when a named broadcast arrives ([Chapter 33 — Scrobbling and App Integration](33%20Scrobbling%20and%20App%20Integration.md)). It helps only where a device or app sends that broadcast before power is lost; an abrupt power cut sends no broadcast.
+
+The app describes **Save Settings More Often** as a way to reduce loss of recent settings when it stops without warning. The option is declared off. See Chapter 35 for what remains to test.
 
 ## Crash reports
 
@@ -105,7 +111,7 @@ Apply them in that order and stop when the problem is solved. Each later step co
 |---|---|---|---|---|---|
 | Send Errors To Developer | `send_errors` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md).*
+*Source: APK build 1038 settings XML — reference: [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md).*
 
 
 **Send Errors To Developer** (on by default) means Poweramp offers to email a crash log after a crash ([Chapter 37 — About, Updates and Support](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)).

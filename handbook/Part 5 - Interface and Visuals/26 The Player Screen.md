@@ -3,9 +3,9 @@ title: "The Player Screen"
 chapter: 26
 part: "5 — Interface and Visuals"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -27,7 +27,7 @@ The Player Screen is Poweramp's main “now playing” view: cover, track labels
 | Animate Long Labels | `anim_long_labels` | Switch | On | — | — |
 | Animate Long Labels Everywhere | `anim_long_labels_in_lists` | Switch | On | — | Animate Long Labels (`anim_long_labels`) |
 
-*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
+*Source: APK build 1038 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
 
 
 **Album Art Animation:** “Animate on track advance. Also applies to bottom bar”. Long titles scroll by default. **Animate Long Labels Everywhere** extends scrolling to lists and the mini-player.
@@ -41,7 +41,7 @@ The Player Screen is Poweramp's main “now playing” view: cover, track labels
 | Do Not Edit On Long Press <sup>Feature Pack</sup> | `sub_aa_buttons_no_lp_edit` | Switch | Not declared | — | — |
 | Track Counter | `show_counter` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
+*Source: APK build 1038 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
 
 
 All three button-layout options are marked as Feature Pack options ([Chapter 36 — Purchases and Feature Packages](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)).
@@ -56,19 +56,21 @@ All three button-layout options are marked as Feature Pack options ([Chapter 36 
 | Setting | Key | Type | Declared default | Values / range | Depends on |
 |---|---|---|---|---|---|
 | Chromecast Button | `cc_button` | List | Player Screen (`1`) | Disabled = `0`; Player Screen = `1`; Player Screen Button = `4`; Main Menu = `2`; Player Screen and Main Menu = `3` | — |
-| Rating Type | `rating_type` | List | `1` → Like/unlike thumbs† | Disabled; Like/unlike thumbs; 5 stars; 5 stars (menu/lists only) (positional†) | — |
+| Rating Type | `rating_type` | List | `1` → Like/dislike thumbs† | Disabled; Like/dislike thumbs; 5 stars; 5 stars (menu/lists only) (positional†) | — |
 | Menu Button | `hide_menu` | List | Not declared | Disabled = `1`; Enabled = `0` | — |
-| Menu Button Long Press <sup>Feature Pack</sup> | `menu_button_long_press` | List | Not declared | Disabled; Delete; Add to Playlist; Info/Tags; Album Art; Artist; Album; Folder; Genre; Share; Like; Unlike (positional†) | Menu Button (`hide_menu`) |
+| Menu Button Long Press <sup>Feature Pack</sup> | `menu_button_long_press` | List | Not declared | Disabled; Delete; Add to Playlist; Info/Tags; Album Art; Artist; Album; Folder; Genre; Share; Like; Dislike (positional†) | Menu Button (`hide_menu`) |
 | Lyrics Button | `main_lyrics_button` | List | Not declared | Disabled = `0`; When local lyrics available = `1`; Always = `2` | — |
 
-*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 - **Chromecast Button:** placement of the Cast button ([Chapter 15 — Chromecast Output](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md)).
-- **Rating Type:** Disabled, Like/unlike thumbs, 5 stars, or 5 stars (menu/lists only). The declared default `1` maps by position to **Like/unlike thumbs**. For 5-star ratings the screen explains the gestures: rating gestures include swiping over stars, tapping empty star positions and long-pressing to toggle five versus zero.
+- **Rating Type:** Disabled, Like/dislike thumbs, 5 stars, or 5 stars (menu/lists only). The declared default `1` maps by position to **Like/dislike thumbs**. For 5-star ratings the screen explains the gestures: rating gestures include swiping over stars, tapping empty star positions and long-pressing to toggle five versus zero.
 - **Menu Button:** “Menu can be opened by long pressing the cover”. The control is stored inverted: Disabled = `1`, Enabled = `0`. When it is Disabled (`1`), **Menu Button Long Press** is unavailable.
-- **Menu Button Long Press** (Feature Pack) assigns a long-press action to the track-menu button. The choices are Disabled, Delete, Add to Playlist, Info/Tags, Album Art, Artist, Album, Folder, Genre, Share, Like and Unlike.
+- **Menu Button Long Press** (Feature Pack) assigns a long-press action to the track-menu button. The choices are Disabled, Delete, Add to Playlist, Info/Tags, Album Art, Artist, Album, Folder, Genre, Share, Like and Dislike.
 - **Lyrics Button:** Disabled, When local lyrics available, or Always ([Chapter 28 — Lyrics](28%20Lyrics.md)).
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer identifies Info/Tags and Audio Info as entry points for Audio Analysis and lists a Share item in the track menu. This menu is distinct from the configurable **Menu Button Long Press** action. The analysis tool’s operations and Feature Pack entitlement remain open.
 
 ## Second-line actions
 
@@ -77,7 +79,7 @@ All three button-layout options are marked as Feature Pack options ([Chapter 36 
 | Line2 Press <sup>Feature Pack</sup> | `line2_click` | List | Not declared | Disabled = `0`; Artist = `1`; Album = `2`; Folder = `3`; Genre = `4` | — |
 | Line2 Long Press <sup>Feature Pack</sup> | `line2_long_click` | List | Not declared | Disabled = `0`; Artist = `1`; Album = `2`; Folder = `3`; Genre = `4` | — |
 
-*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
+*Source: APK build 1038 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
 
 
 The second text line normally shows artist and album. A tap or long press on it can jump to the track's Artist, Album, Folder or Genre. Both options are Feature Pack items.
@@ -90,7 +92,7 @@ The second text line normally shows artist and album. A tap or long press on it 
 | -10/+10s Rewind Pro Buttons | `long_skip_rewind` | Switch | On | — | — |
 | Navigate to the Folders | `menu_nav_to_folders` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
+*Source: APK build 1038 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
 
 
 - **<< Button Resets Current Track:** a first press can restart the current track and a second press can skip back; this also applies to headset and notification controls. With the default (Off), << always goes to the previous track.
@@ -105,7 +107,7 @@ The second text line normally shows artist and album. A tap or long press on it 
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** every entry on the screen, with its options, values, defaults and texts.
 - **RUNTIME VERIFICATION REQUIRED:** Feature Pack gating, defaults of the entries that declare none (button layout options, menu, lyrics button, second-line actions), and which skins support the track counter and Pro Buttons.
 

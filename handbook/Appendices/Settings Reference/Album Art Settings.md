@@ -3,9 +3,9 @@ title: "Album Art Settings"
 screen_id: "aa"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -64,7 +64,7 @@ Album art downloading, image cache maintenance, and advanced image handling for 
 
 ## Entry details
 
-**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1038. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
 
 ### 1. Download
 
@@ -174,7 +174,7 @@ Album art downloading, image cache maintenance, and advanced image handling for 
 - **Markers:** Experiment
 - **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
 - **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
-- **Evidence note:** Marked “Experiment” in the APK; its explanatory text reference (`pref_experimental_msg`) did not resolve during the research phase.
+- **Evidence note:** Marked Experiment in the APK. The linked note warns that experimental features can change or be removed and may be unavailable on some Android variants or devices. Its text did not resolve in the build 1031 resources.
 
 ### 13. Also Search By Title/Filename
 
@@ -217,7 +217,7 @@ Album art downloading, image cache maintenance, and advanced image handling for 
 - **Markers:** Experiment
 - **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
 - **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
-- **Evidence note:** Marked “Experiment” in the APK; its explanatory text reference (`pref_experimental_msg`) did not resolve during the research phase.
+- **Evidence note:** Marked Experiment in the APK. The linked note warns that experimental features can change or be removed and may be unavailable on some Android variants or devices. Its text did not resolve in the build 1031 resources.
 
 ### 17. Prefer Track Cover for Streams
 

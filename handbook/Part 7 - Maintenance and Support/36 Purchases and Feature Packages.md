@@ -3,9 +3,9 @@ title: "Purchases and Feature Packages"
 chapter: 36
 part: "7 — Maintenance and Support"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -25,7 +25,7 @@ settings_screens:
 
 # 36. Purchases and Feature Packages
 
-Poweramp Player is sold through several storefronts. On top of the Full Version it offers optional **Feature Packages** and **Uberpatron badges**. Build 1031 declares purchase buttons, restore options for each storefront, a Feature Packages screen, and three entry points to a Purchase FAQ. This chapter explains them and lists the settings associated with Feature Packages. Prices, trial terms and storefront policies are not part of the settings XML and are not covered.
+Poweramp Player is sold through several storefronts. On top of the Full Version it offers optional **Feature Packages** and **Uberpatron badges**. Build 1038 declares purchase buttons, restore options for each storefront, a Feature Packages screen, and three entry points to a Purchase FAQ. This chapter explains them and lists the settings associated with Feature Packages. Prices, trial terms and storefront policies are not part of the settings XML and are not covered.
 
 ## Where purchases are offered
 
@@ -49,7 +49,7 @@ Poweramp Player is sold through several storefronts. On top of the Full Version 
 | Already Purchased? | `already_purchased` | Link | — | — | — |
 | Purchase FAQ <sup>non-persistent</sup> | `get_support` | Action | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Purchase Methods](../Appendices/Settings%20Reference/Purchase%20Methods.md).*
+*Source: APK build 1038 settings XML — reference: [Purchase Methods](../Appendices/Settings%20Reference/Purchase%20Methods.md).*
 
 
 ## Restoring a purchase
@@ -63,7 +63,7 @@ Poweramp Player is sold through several storefronts. On top of the Full Version 
 | Website | `website` | Purchase restore | — | — | — |
 | Purchase FAQ <sup>non-persistent</sup> | `get_support` | Information | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Purchase Restoration](../Appendices/Settings%20Reference/Purchase%20Restoration.md).*
+*Source: APK build 1038 settings XML — reference: [Purchase Restoration](../Appendices/Settings%20Reference/Purchase%20Restoration.md).*
 
 
 How to choose the right row:
@@ -86,17 +86,17 @@ Restoring a purchase re-validates a licence. It does not restore settings, prese
 | (untitled `uber_level`) | `uber_level` | Status | — | — | — |
 | Restore Purchases | `restore_purchase` | Purchase restore | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Feature Packages](../Appendices/Settings%20Reference/Feature%20Packages.md).*
+*Source: APK build 1038 settings XML — reference: [Feature Packages](../Appendices/Settings%20Reference/Feature%20Packages.md).*
 
 
-- `fp1` is the single Feature Package purchase control declared in build 1031. What it contains, and its price, are storefront data.
+- `fp1` is the single Feature Package purchase control declared in build 1038. What it contains, and its price, are storefront data.
 - A price note reads: “a discounted, minimal price, if you recently purchased Full Version”.
 - **Hide Feature Packages from the Settings top** (`move_fp1_to_about`, off by default) hides the Feature Packages entry at the top of Settings. **RESEARCH SUPPORTED:** the key name says it moves the entry to About, and the About screen does declare its own Feature Packages entry ([Chapter 37 — About, Updates and Support](37%20About,%20Updates%20and%20Support.md)).
 - **Buy Uberpatron Badges** and the Uberpatron level row (`uber_level`, also shown on About) concern supporter badges. No setting in the XML depends on them.
 
 ### Settings marked as Feature Pack options
 
-Nine settings carry `app:featurePack="1"`:
+Ten settings carry `app:featurePack="1"`:
 
 | Setting | Key | Type | Declared default | Values / range | Depends on |
 |---|---|---|---|---|---|
@@ -105,15 +105,18 @@ Nine settings carry `app:featurePack="1"`:
 | Edit Player Screen Buttons <sup>Feature Pack</sup> | `edit_player_screen_buttons` | Link | — | — | — |
 | Prefer No Gap <sup>Feature Pack</sup> | `sub_aa_buttons_no_gap` | Switch | Not declared | — | — |
 | Do Not Edit On Long Press <sup>Feature Pack</sup> | `sub_aa_buttons_no_lp_edit` | Switch | Not declared | — | — |
-| Menu Button Long Press <sup>Feature Pack</sup> | `menu_button_long_press` | List | Not declared | Disabled; Delete; Add to Playlist; Info/Tags; Album Art; Artist; Album; Folder; Genre; Share; Like; Unlike (positional†) | Menu Button (`hide_menu`) |
+| Menu Button Long Press <sup>Feature Pack</sup> | `menu_button_long_press` | List | Not declared | Disabled; Delete; Add to Playlist; Info/Tags; Album Art; Artist; Album; Folder; Genre; Share; Like; Dislike (positional†) | Menu Button (`hide_menu`) |
+| UI Scale <sup>Feature Pack</sup> | `ui_scale` | Slider | 100% (`100`) | 70% to 150%, step 5% (labels “Smaller” … “Larger”) | — |
 | Line2 Press <sup>Feature Pack</sup> | `line2_click` | List | Not declared | Disabled = `0`; Artist = `1`; Album = `2`; Folder = `3`; Genre = `4` | — |
 | Line2 Long Press <sup>Feature Pack</sup> | `line2_long_click` | List | Not declared | Disabled = `0`; Artist = `1`; Album = `2`; Folder = `3`; Genre = `4` | — |
 | Hide System Bars For Full Screen <sup>Feature Pack</sup> | `vis_fs_hide_bars` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md), [Look and Feel](../Appendices/Settings%20Reference/Look%20and%20Feel.md), [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md), [Visualization Settings](../Appendices/Settings%20Reference/Visualization%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md), [Look and Feel](../Appendices/Settings%20Reference/Look%20and%20Feel.md), [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md), [Visualization Settings](../Appendices/Settings%20Reference/Visualization%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 **RUNTIME VERIFICATION REQUIRED:** whether these settings are locked, hidden or merely badged without the pack. The attribute marks the association. It does not show the enforcement.
+
+UI Scale adds the tenth `featurePack=1` declaration on the inventoried screens. Actual entitlement enforcement remains open.
 
 ## The Purchase FAQ appears three times
 
@@ -138,7 +141,7 @@ The Purchase FAQ is declared three times, but it appears to be one destination r
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** every purchase and restore entry, its line texts, the Feature Pack markers, and the three Purchase FAQ declarations.
 - **RESEARCH SUPPORTED:** that the three FAQ entries share one destination.
 - **RUNTIME VERIFICATION REQUIRED:** visibility per edition, Feature Pack contents and enforcement, prices and trial terms.

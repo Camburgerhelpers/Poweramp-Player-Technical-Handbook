@@ -3,9 +3,9 @@ title: "Audio Focus"
 screen_id: "audio_focus"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -52,7 +52,7 @@ How Poweramp reacts to Android audio focus: calls, short interruptions (notifica
 
 ## Entry details
 
-**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1038. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
 
 ### 1. Resume After Call
 
@@ -87,6 +87,7 @@ How Poweramp reacts to Android audio focus: calls, short interruptions (notifica
 - **Depends on:** Resume On Start (`resume_on_start`)
 - **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
 - **Discussed in:** [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+- **Evidence note:** The build 1038 description gives a wait of 45 seconds. Actual timeout behaviour requires device verification.
 
 ### 5. (untitled cc_af_warning)
 

@@ -3,9 +3,9 @@ title: "64-bit Floating-Point Processing"
 chapter: 9
 part: "2 — Sound and Audio Processing"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -27,7 +27,7 @@ Poweramp can run its internal processing in 64-bit floating point. This chapter 
 | 64-bit Audio Pipeline | `global_pipeline64` | Switch | Not declared | — | — |
 | 64-bit Audio Pipeline <sup>non-persistent</sup> | `pipeline64` | List | Not declared | Auto = `0`; Enable = `1`; Disable = `-1` | — |
 
-*Source: APK build 1031 settings XML — reference: [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 - The **global** switch on **Settings › Audio › Bit Perfect**: “Enables Float 64-bit audio pipeline from decoder to the output”. No default is declared.

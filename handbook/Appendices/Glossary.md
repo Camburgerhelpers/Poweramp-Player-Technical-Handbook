@@ -2,9 +2,9 @@
 title: "Glossary"
 document: "Appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -29,7 +29,7 @@ Terms are defined as they are used in this handbook. Definitions of general audi
 | **Base-rate family** | Sample rates that are multiples of 44.1 kHz or of 48 kHz ([Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)). |
 | **Bit depth / sample format** | How each sample is represented: 16-bit, 24-bit or 32-bit integer, or floating point ([Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)). |
 | **Bit-perfect** | Delivery of decoded samples to the DAC without any alteration ([Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md)). |
-| **Block size** | The processing block length of a block-based filter design; larger blocks give finer frequency resolution. Referenced, but not inventoried, in build 1031 ([Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)). |
+| **Block size** | The processing block length of a block-based filter design; larger blocks give finer frequency resolution. Referenced, but not inventoried, in build 1038 ([Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)). |
 | **Bluetooth codecs (SBC, AAC, aptX, LDAC, LC3)** | The audio codecs used to send music over Bluetooth. Android and the receiver negotiate the codec, sample rate and bit depth; most are lossy ([Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)). |
 | **Cast / Chromecast** | Google's protocol for playing media on a network receiver ([Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md)). |
 | **Category** | (1) A heading that groups settings. (2) A library grouping such as Albums or Genres. |
@@ -44,7 +44,7 @@ Terms are defined as they are used in this handbook. Definitions of general audi
 | **DSD Remastering** | Poweramp's conversion of PCM to DSD at a target DSD rate ([Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)). |
 | **Ducking** | Temporarily lowering music volume during a short interruption ([Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)). |
 | **DVC (Direct Volume Control)** | Poweramp-side volume control within its own processing chain ([Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)). |
-| **Experiment (marker)** | A badge the APK puts on six settings to mark them as experimental. Their explanatory text did not resolve from the extracted resources ([Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)). |
+| **Experiment (marker)** | A badge applied to ten declarations in build 1038, including the Shizuku grant action. Six carried it in build 1031. The linked note warns that experimental features can change or be removed and may be unavailable on some Android variants or devices. Its text did not resolve in the build 1031 resources ([Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)). |
 | **Feature Pack** | An optional paid package. Nine settings are marked as associated with it ([Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)). |
 | **Float32 / Float64** | 32-bit and 64-bit floating-point number formats. Float64 is Poweramp's optional internal processing precision; Float32 an optional output sample format ([Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md), [Chapter 09](../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md)). |
 | **Follow Track Sample Rate** | Matching the output rate to each track's rate within the allowed and supported set ([Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)). |
@@ -82,7 +82,11 @@ Terms are defined as they are used in this handbook. Definitions of general audi
 | **Uberpatron badges** | Optional supporter purchases. No settings depend on them ([Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)). |
 | **USB Audio Class** | The standard USB device class for audio interfaces and DACs ([Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)). |
 | **Wakelock** | An Android mechanism that keeps the CPU running with the screen off ([Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)). |
-| **`xml` / `xml-v22`** | Two resource-variant folders in the APK; `-v22` holds versions used on Android API level 22 and later. In build 1031, 426 declarations exist in both and differ only in a cosmetic attribute on 43 entries; 74 declarations exist only in `xml`. |
+| **Shizuku** | An Android service used by the experimental DVC and volume-key activation options in the sampled build ([Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)). |
+| **Tracker decoder interpolation** | The tracker decoder’s configurable interpolation choice, with explicit stored values for each option ([Chapter 24](../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md)). |
+| **DSD remaster gain** | The per-output gain control declared alongside DSD remastering ([Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)). |
+| **UI Scale** | The Look and Feel control for interface scale, marked for Feature Pack #1 in the sampled declaration ([Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)). |
+| **`xml` / `xml-v22`** | Two resource-variant folders in the APK; `-v22` holds versions used on Android API level 22 and later. In build 1031, 426 declarations exist in both and differ only in a cosmetic attribute on 43 entries; 74 declarations exist only in `xml`. Build 1038 has 446 shared declarations and the same 74 base-only declarations. |
 
 ---
 

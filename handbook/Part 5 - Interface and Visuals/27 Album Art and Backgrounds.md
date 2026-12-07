@@ -3,9 +3,9 @@ title: "Album Art and Backgrounds"
 chapter: 27
 part: "5 — Interface and Visuals"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -32,7 +32,7 @@ Album art appears throughout Poweramp: on the Player Screen, in lists, as blurre
 | Download Only On Wi-Fi | `download_aa_wifi_only` | Switch | On | — | — |
 | Also Search By Title/Filename | `download_if_no_tags` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).*
 
 
 **GENERAL PRINCIPLE.** A player usually looks for art in three places: images embedded in the file's tags, image files in the album folder (`cover.jpg`, `folder.jpg` and similar), and online lookups. **APK VERIFIED:** Poweramp reads in-folder images. The text of **Prefer Downloaded Album Art** names “in-folder Cover.jpg/AlbumArt.jpg, etc”.
@@ -49,7 +49,7 @@ Album art appears throughout Poweramp: on the Player Screen, in lists, as blurre
 | Reset Negative Status <sup>non-persistent</sup> | `reset_negative_aa_status` | Action | — | — | — |
 | Delete Cache <sup>non-persistent</sup> | `clear_aa_cache` | Action | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).*
 
 
 - **Reset Negative Status:** “Clear stored "not-found" status for album/artist images”. Use it after you add art or fix tags, so that previously failed lookups are tried again.
@@ -64,7 +64,7 @@ Album art appears throughout Poweramp: on the Player Screen, in lists, as blurre
 | Aspect Ratio | `aa_aspect` | List | `0` → Default† | Default; Keep Aspect Ratio; Square (positional†) | — |
 | Force Default Image | `aa_force_default` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 - **Use 24-bit RGB:** “Higher color resolution for album art. Requires 2x more memory per image”. **RESEARCH SUPPORTED** (inferred from the key name `aa_8888` and the “2x more memory” text): with it off, images presumably use a 16-bit format (RGB 565), which can show banding in gradients; with it on, a 32-bit format (ARGB 8888, 24-bit colour plus alpha).
@@ -89,7 +89,7 @@ Album art appears throughout Poweramp: on the Player Screen, in lists, as blurre
 | Send Album Art for old API | `send_old_api_aa` | Switch | Off | — | — |
 | Prefer Track Cover for Streams | `aa_per_stream_track` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
 
 
 - **Send High Resolution Album Art:** high-resolution artwork is sent to lock-screen, widget and media clients, although lock-screen blur can override it.
@@ -111,11 +111,15 @@ The lock-screen options (album art, blur, default image) are in [Chapter 31 — 
 | Background Details | `aa_blur_scale` | Slider | `5` | 0 to 10, step not declared (labels “Solid Color” … “Detailed”) | Enable Blurred Backgrounds (`aa_blur_enabled`) |
 | Background Intensity | `aa_blur_intensity` | Slider | 100% (`100`) | 0% to 250%, step not declared | Enable Blurred Backgrounds (`aa_blur_enabled`) |
 | Background Saturation | `aa_blur_saturation` | Slider | 150% (`150`) | 0% to 300%, step 10% | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| List Background Blur | `list_aa_blur_mult` | Slider | Not declared | Positions: 25%, 50%, 100%, 200%, 400% (labels “Less” … “More”) | List Background (`list_aa_blur_enabled`) |
+| List Background Details | `list_aa_blur_scale_mult` | Slider | Not declared | Positions: 25%, 50%, 100%, 200%, 400% (labels “Less” … “More”) | List Background (`list_aa_blur_enabled`) |
+| List Background Intensity | `list_aa_blur_intensity_mult` | Slider | Not declared | Positions: 50%, 75%, 100%, 150%, 200% (labels “Less” … “More”) | List Background (`list_aa_blur_enabled`) |
+| List Background Saturation | `list_aa_blur_saturation_mult` | Slider | Not declared | Positions: 50%, 75%, 100%, 150%, 200% (labels “Less” … “More”) | List Background (`list_aa_blur_enabled`) |
 | Background Gradient | `aa_bg_gradient` | Slider | Not declared | 0 to 10, step not declared (labels “None” … “Max”) | — |
 | Background Gradient Color | `aa_bg_gradient_color` | Color | Not declared | — | — |
 | Background Gradient For Lists | `aa_bg_gradient_for_list` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Background Appearance Settings](../Appendices/Settings%20Reference/Background%20Appearance%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Background Appearance Settings](../Appendices/Settings%20Reference/Background%20Appearance%20Settings.md).*
 
 
 - **Enable Blurred Backgrounds** is the master switch. The list and lyrics variants depend on it. None of the three declares a default.
@@ -124,6 +128,10 @@ The lock-screen options (album art, blur, default image) are in [Chapter 31 — 
 - **Background Gradient** (0–10, “None” … “Max”) adds a gradient in **Background Gradient Color**. **Background Gradient For Lists** extends it to list backgrounds.
 
 **GENERAL PRINCIPLE:** strong blur, high saturation and gradients cost GPU time. On low-end devices, reduce them if scrolling stutters.
+
+All four multipliers require **List Background** and omit a default. The controls have separate listed values for Blur and Details, and for Intensity and Saturation. The effective starting appearance and values depend on the skin and require device observation.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer describes Blended layouts that extend the artwork into the background. Their interaction with the list background and orientation remains open.
 
 ## Common problems
 
@@ -138,7 +146,7 @@ The lock-screen options (album art, blur, default image) are in [Chapter 31 — 
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** all keys, options, ranges, defaults and quoted texts.
 - **RESEARCH SUPPORTED** (from key names only, not verified): the ashmem and 24-bit RGB interpretations.
 - **GENERAL PRINCIPLE:** art sources, colour formats, GPU cost.

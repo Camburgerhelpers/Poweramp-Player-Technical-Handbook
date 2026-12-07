@@ -3,9 +3,9 @@ title: "Shuffle"
 chapter: 21
 part: "4 — Library and Playback"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -33,7 +33,7 @@ Shuffle in Poweramp is more than a random order. You can tune how random it is, 
 | Category Items Shuffle | `category_shuffle` | List | Not declared | Shuffle Songs/Categories = `4`; Shuffle Categories = `3`; Shuffle Songs = `2` | — |
 | Shuffle All Songs In Folder Hierarchy | `hier_flat_shf` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Shuffle Settings](../Appendices/Settings%20Reference/Shuffle%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Shuffle Settings](../Appendices/Settings%20Reference/Shuffle%20Settings.md).*
 
 
 ### Shuffle Randomization

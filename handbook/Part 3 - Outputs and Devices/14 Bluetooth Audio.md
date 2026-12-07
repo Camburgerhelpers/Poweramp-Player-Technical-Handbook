@@ -3,9 +3,9 @@ title: "Bluetooth Audio"
 chapter: 14
 part: "3 — Outputs and Devices"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -42,10 +42,12 @@ Poweramp output (PCM) → Android Bluetooth stack → codec encoder (SBC, AAC, a
 | No DVC for Bluetooth Absolute Volume | `no_dvc_bt_absvol` | Switch | On | — | Enable Direct Volume Control (`dvc_enabled`) |
 | Enable Direct Volume Control | `dvc_enabled` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md).*
+*Source: APK build 1038 settings XML — reference: [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md).*
 
 
 With the defaults, DVC is switched off for Bluetooth outputs that have Absolute Volume (or where Poweramp cannot tell). The headset's own volume then sets the level. **RESEARCH SUPPORTED:** the −6 dB preamp reduction presumably applies as well, because it is “applied only when DVC is disabled for any reason” ([Chapter 03 — Volume Control and DVC](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)). Expect a few seconds of probing volume changes on connection; the APK says so.
+
+Build 1038 declares experimental global and per-output **Allow DVC via Shizuku** controls. The app describes turning off Bluetooth Absolute Volume through Shizuku. Confirm the headset’s own volume controls and global versus per-output precedence before relying on either switch.
 
 ### Codec sample rate and parameters
 
@@ -53,7 +55,7 @@ With the defaults, DVC is switched off for Bluetooth outputs that have Absolute 
 |---|---|---|---|---|---|
 | Set BT Codec Parameters <sup>non-persistent</sup> | `set_codec_sr` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 - **Set BT Codec Parameters:** “When enabled, Poweramp will attempt to set Bluetooth codec sample rate and other parameters”.
@@ -72,7 +74,7 @@ The rate Bluetooth actually runs at is negotiated and device-dependent (see “T
 |---|---|---|---|---|---|
 | Visualization/Lyrics Delay <sup>non-persistent</sup> | `vis_latency_ms` | Slider | 0 ms (`0`) | 0 ms to 2500 ms, step not declared | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 Bluetooth adds latency, often a few hundred milliseconds depending on codec and device. Set **Visualization/Lyrics Delay** on the Bluetooth output until lyrics and visualization line up with the sound. The setting is kept per output, so wired playback is unaffected ([Chapter 28 — Lyrics](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 29 — Visualization](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)).
@@ -93,7 +95,7 @@ Bluetooth adds latency, often a few hundred milliseconds depending on codec and 
 | Strict Resume/Pause/Stop | `follow_pl_exact` | Switch | Not declared | — | Respond To Buttons (`enable_headset_controls`) |
 | Remove Notification on Disconnection | `no_keep_notif_on_dscn` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md), [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md), [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 - **Resume On Bluetooth:** “Resume playing when Bluetooth device is connected”.
@@ -104,6 +106,8 @@ Bluetooth adds latency, often a few hundred milliseconds depending on codec and 
 - **Remove Notification on Disconnection:** “Notification is removed on Headset/BT disconnection if player is paused” “This option may temporarily keep Poweramp idle service if required”.
 
 Full button behaviour, feedback and diagnostics are in [Chapter 17 — Headphones and Hardware Buttons](17%20Headphones%20and%20Hardware%20Buttons.md). Car integration is in [Chapter 32 — Android Auto and Connected Apps](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md).
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports transmitting genre over AVRCP. Check a tagged track and a compatible receiver to distinguish what is sent from what the receiver shows.
 
 ## Calls and notifications over Bluetooth
 
@@ -130,9 +134,11 @@ Full button behaviour, feedback and diagnostics are in [Chapter 17 — Headphone
 | Silence or errors after enabling codec parameters | turn **Set BT Codec Parameters** off; the hint warns some rates “won't be accepted” |
 | Lyrics or visualization out of sync | **Visualization/Lyrics Delay** on the Bluetooth output |
 
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports a DVC volume compensation workaround for AAC or SBC silence on some Android 17 updates, including Samsung One UI 9.0. Which combinations trigger it still requires a device test.
+
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** all keys and texts, the Bluetooth call rule, the permission and connection prerequisites for codec parameters.
 - **GENERAL PRINCIPLE:** codec negotiation, 48 kHz-family stacks, AVRCP, latency.
 - **RUNTIME VERIFICATION REQUIRED:** which codec parameters Poweramp can set on a given phone, which per-output rows appear for Bluetooth, the default states of the connection options (none is declared), and actual latency values.

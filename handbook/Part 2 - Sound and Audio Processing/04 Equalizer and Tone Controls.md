@@ -3,9 +3,9 @@ title: "Equalizer and Tone Controls"
 chapter: 4
 part: "2 — Sound and Audio Processing"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -22,7 +22,7 @@ settings_screens:
 
 # 04. Equalizer and Tone Controls
 
-Poweramp Player has a multi-band graphic equalizer with separate Bass and Treble tone controls, preset management, AutoEq integration, and a preset export path to the separate Poweramp Equalizer app. The equalizer's main screen (band sliders, preset list) is part of the user interface rather than the settings XML. This chapter therefore documents the **configuration** of the equalizer as declared in build 1031, and states where the extracted evidence stops.
+Poweramp Player has a multi-band graphic equalizer with separate Bass and Treble tone controls, preset management, AutoEq integration, and a preset export path to the separate Poweramp Equalizer app. The equalizer's main screen (band sliders, preset list) is part of the user interface rather than the settings XML. This chapter therefore documents the **configuration** of the equalizer as declared in build 1038, and states where the extracted evidence stops.
 
 ## Where the settings are
 
@@ -38,7 +38,7 @@ The equalizer settings screen (`audio_equ`) is **not linked from Settings › Au
 | First Frequency | `equ_custom_bands_first_fr` | Slider | 20 Hz (`20`) | 5 Hz to 200 Hz, step not declared (labels “5” … “200”) | Enable Custom Bands (`equ_custom_bands`) |
 | Last Frequency | `equ_custom_bands_last_fr` | Slider | 16.0 kHz (`16000`) | 14.0 kHz to 20.0 kHz, step 0.5 kHz (labels “14K” … “20K”) | Enable Custom Bands (`equ_custom_bands`) |
 
-*Source: APK build 1031 settings XML — reference: [Equalizer Band Settings](../Appendices/Settings%20Reference/Equalizer%20Band%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Equalizer Band Settings](../Appendices/Settings%20Reference/Equalizer%20Band%20Settings.md).*
 
 
 The predefined counts are 5, 10, 12, 15, 16, 24, 31 and 32. Three are marked ISO: 10, 15 and 31. **GENERAL PRINCIPLE:** ISO 266 preferred frequencies give the familiar octave (10-band), two-thirds-octave (15-band) and third-octave (31-band) layouts. The exact centre frequencies Poweramp uses are not declared in the XML.
@@ -56,7 +56,7 @@ A note on the bands screen warns: a large number of EQ bands can require a bigge
 | (untitled `_trebleFreq`) <sup>non-persistent</sup> | `_trebleFreq` | Knob | Not declared | Not declared | — |
 | (untitled `_trebleQ`) <sup>non-persistent</sup> | `_trebleQ` | Knob | Not declared | Not declared | — |
 
-*Source: APK build 1031 settings XML — reference: [Bass and Treble Tone Settings](../Appendices/Settings%20Reference/Bass%20and%20Treble%20Tone%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Bass and Treble Tone Settings](../Appendices/Settings%20Reference/Bass%20and%20Treble%20Tone%20Settings.md).*
 
 
 The Tone screen's purpose is declared as “Set Bass/Treble frequencies and Q factors”. The four knobs declare **no titles, ranges or defaults** in the XML, and they are non-persistent, so their values belong to the preset or tone state rather than to simple preferences. This handbook gives no numeric values for them.
@@ -72,7 +72,7 @@ The Tone screen's purpose is declared as “Set Bass/Treble frequencies and Q fa
 | Auto Save <sup>non-persistent</sup> | `_autosave` | Switch | Not declared | — | — |
 | Smooth Equalizer/Tone Gains | `dsp_border_gain` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 - **Equalizer Values** and **Tone Values** only change how values are labelled (Hidden, dB or %). Equalizer values default to dB and tone values to %. They do not change processing.
@@ -87,7 +87,7 @@ The Tone screen's purpose is declared as “Set Bass/Treble frequencies and Q fa
 | Reset the Disabled AutoEq Suggestions | `_clear_autoeq_known_devices` | Information | — | — | Suggest AutoEq Presets (`suggest_autoeq`) |
 | Import AutoEq Presets | `_import_autoeq` | Information | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md).*
 
 
 - **Suggest AutoEq Presets:** “Show suggestion to assign AutoEq preset for the connected Bluetooth/USB device”. The suggestion is tied to a *device*, so presets can evidently be associated with specific outputs. See the per-output preset button below.
@@ -104,7 +104,7 @@ The Tone screen's purpose is declared as “Set Bass/Treble frequencies and Q fa
 | (untitled `eq_preset`) | `eq_preset` | Button | — | — | — |
 | No Headroom Gain Reduction <sup>non-persistent</sup> | `no_headroom` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 - **No Equ/Tone** disables the equalizer and tone DSP for one output only. An example is turning it off for a car head unit while keeping it on headphones.
@@ -120,12 +120,14 @@ The Tone screen's purpose is declared as “Set Bass/Treble frequencies and Q fa
 | Restore Equalizer Presets | `reset_eq_presets` | Action | — | — | — |
 | Restore Reverb Presets | `reset_reverb_presets` | Action | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md), [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md).*
+*Source: APK build 1038 settings XML — reference: [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md), [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md).*
 
 
 - **Export Presets to the Poweramp Equalizer app:** “Export all equalizer presets directly to the Poweramp Equalizer app”. This is a one-time copy into a separate application, not a live link. The transfer format and how name conflicts are handled are not declared.
 - **Restore Equalizer Presets** appears on two screens with the same text: “Built-in and AutoEq equalizer presets will be restored to defaults”. Treat it as destructive for customised built-in and AutoEq presets. Export your settings first ([Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
-- **Restore Reverb Presets** (“Built-in reverb presets will be restored/set to defaults”) shows that build 1031 includes reverb presets. The reverb controls themselves are not part of the settings XML.
+- **Restore Reverb Presets** (“Built-in reverb presets will be restored/set to defaults”) shows that build 1038 includes reverb presets. The reverb controls themselves are not part of the settings XML.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports dropping the Low Pass filter’s built-in level boost and adjusting existing presets. Confirm the response and preset migration on a disposable preset before depending on the change.
 
 ## System effects and the Poweramp Equalizer app
 
@@ -140,9 +142,11 @@ The Tone screen's purpose is declared as “Set Bass/Treble frequencies and Q fa
 4. **Know your volume mode.** With DVC active, headroom comes from the volume setting. Near maximum volume, Smooth Gains reduces the boosts for you. With DVC off, the preamp reduction must cover your largest boost, and it stops at −10 dB ([Chapter 03 — Volume Control and DVC](03%20Volume%20Control%20and%20DVC.md)).
 5. **Compare at matched loudness.** A boosted curve sounds “better” partly because it is louder.
 
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The developer gives the main Equalizer preamp a range of −24 to +24 dB. That control is outside this settings inventory. The actual UI range and gain still need confirmation. The ReplayGain preamps retain their separate ±16 dB declarations.
+
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** every listed key, option, range, default and quoted text; the Block Size link target; the existence of reverb presets.
 - **RESEARCH SUPPORTED:** that presets can be associated per device (from the AutoEq text and the `eq_preset` key).
 - **RUNTIME VERIFICATION REQUIRED:** the entry point of the equalizer settings, centre frequencies, intermediate band spacing, tone-filter ranges and topology, Auto Save behaviour, the AutoEq ZIP format, the export format, and the per-output preset button.

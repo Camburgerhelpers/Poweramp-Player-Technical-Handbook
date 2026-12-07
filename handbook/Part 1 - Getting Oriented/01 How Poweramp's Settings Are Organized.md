@@ -3,9 +3,9 @@ title: "How Poweramp's Settings Are Organized"
 chapter: 1
 part: "1 — Getting Oriented"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -28,7 +28,7 @@ settings_screens:
 
 # 01. How Poweramp's Settings Are Organized
 
-Poweramp Player's configuration is spread over a tree of settings screens. In build 1031 the extracted resources declare **42 screens** holding **500 screen/key declarations** that use **452 distinct preference keys**. Not all of them are settings in the everyday sense. Many are categories, links, actions, or information rows. This chapter maps the tree, explains the two levels at which audio behaviour is configured, and shows how to read the settings entries quoted throughout this handbook.
+Poweramp Player's configuration is spread over a tree of settings screens. In build 1038 the extracted resources declare **42 screens** holding **520 screen/key declarations** that use **472 distinct preference keys**. Not all of them are settings in the everyday sense. Many are categories, links, actions, or information rows. This chapter maps the tree, explains the two levels at which audio behaviour is configured, and shows how to read the settings entries quoted throughout this handbook.
 
 ## The settings tree
 
@@ -124,11 +124,11 @@ Fifty-one entries carry an `app:skipSearch` attribute and five carry an `app:sea
 
 ## Poweramp Player is not Poweramp Equalizer
 
-Poweramp Equalizer is a separate application that applies Poweramp's sound processing to other players. Player build 1031 refers to it twice: the **Equalizer for Spotify and YouTube Music** link, which opens its Google Play page, and **Export Presets to the Poweramp Equalizer app**, which exports Player presets to it. The Player APK evidence does not show how the two apps share settings, DVC state or presets beyond the one-way export action; treat any assumption about that as **RUNTIME VERIFICATION REQUIRED**. Every setting in this handbook belongs to Poweramp Player unless stated otherwise. Poweramp Equalizer is outside this handbook's primary scope.
+Poweramp Equalizer is a separate application that applies Poweramp's sound processing to other players. Player build 1038 refers to it twice: the **Equalizer for Spotify and YouTube Music** link, which opens its Google Play page, and **Export Presets to the Poweramp Equalizer app**, which exports Player presets to it. The Player APK evidence does not show how the two apps share settings, DVC state or presets beyond the one-way export action; treat any assumption about that as **RUNTIME VERIFICATION REQUIRED**. Every setting in this handbook belongs to Poweramp Player unless stated otherwise. Poweramp Equalizer is outside this handbook's primary scope.
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** screen IDs, keys, titles, descriptions, link targets, declared defaults, dependencies, markers, counts.
 - **RESEARCH SUPPORTED:** the per-output “Auto” relationship, positional list values, the settings-search interpretation, the meaning of the `peq` edition token.
 - **RUNTIME VERIFICATION REQUIRED:** entry points of `audio_equ`, `space` and `buy_methods`; visibility rules for `removeAsNeeded` entries; the scope of each Restore Defaults; the presentation of dependent entries.

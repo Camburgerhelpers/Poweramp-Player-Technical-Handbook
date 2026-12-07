@@ -3,9 +3,9 @@ title: "About, Updates and Support"
 chapter: 37
 part: "7 — Maintenance and Support"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -36,10 +36,10 @@ This chapter covers the **About** screen (version, updates, links, translations,
 | Privacy Policy | `privacy` | Link | — | — | — |
 | Addons | `addons` | Category | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [About Poweramp](../Appendices/Settings%20Reference/About%20Poweramp.md).*
+*Source: APK build 1038 settings XML — reference: [About Poweramp](../Appendices/Settings%20Reference/About%20Poweramp.md).*
 
 
-- **Version/Changelog** shows the installed version and its change history. Note the version shown there whenever you report a problem; this handbook describes build 1031.
+- **Version/Changelog** shows the installed version and its change history. Note the version shown there whenever you report a problem; this handbook describes build 1038.
 - **Visit Website** carries `app:skipSearch="play,huawei"`, which suggests the Play and Huawei editions handle it differently. That is an inference ([Chapter 01 — How Poweramp's Settings Are Organized](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)).
 - **Translations** opens the Crowdin project link ([Chapter 25 — Look and Feel](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)).
 - **Addons** is a category declared empty in the XML. Its contents are generated at runtime ([Chapter 33 — Scrobbling and App Integration](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)).
@@ -52,7 +52,7 @@ This chapter covers the **About** screen (version, updates, links, translations,
 | Check For Beta Versions | `check_beta_updates` | Switch | Not declared | — | Check For Updates (`check_updates`) |
 | Check Now <sup>non-persistent</sup> | `check_update` | Action | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [About Poweramp](../Appendices/Settings%20Reference/About%20Poweramp.md).*
+*Source: APK build 1038 settings XML — reference: [About Poweramp](../Appendices/Settings%20Reference/About%20Poweramp.md).*
 
 
 - **Check For Updates:** “Check for updates once a week on startup”. No default is declared.
@@ -72,7 +72,7 @@ This chapter covers the **About** screen (version, updates, links, translations,
 | Forum <sup>non-persistent</sup> | `poweramp_forum` | Action | — | — | — |
 | Send Log <sup>non-persistent</sup> | `send_log` | Action | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Support](../Appendices/Settings%20Reference/Support.md).*
+*Source: APK build 1038 settings XML — reference: [Support](../Appendices/Settings%20Reference/Support.md).*
 
 
 **Forum** is marked `skipSearch="play"`. **Send Log** sends a diagnostic log. Its contents and delivery method are not declared. **Purchase FAQ** is the same FAQ that is linked from the purchase screens ([Chapter 36 — Purchases and Feature Packages](36%20Purchases%20and%20Feature%20Packages.md)).
@@ -83,7 +83,7 @@ This chapter covers the **About** screen (version, updates, links, translations,
 |---|---|---|---|---|---|
 | Send Errors To Developer | `send_errors` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md).*
+*Source: APK build 1038 settings XML — reference: [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md).*
 
 
 **Send Errors To Developer** is on by default: “Suggest sending a crash log via email”. You are asked before anything is sent.
@@ -98,6 +98,10 @@ This chapter covers the **About** screen (version, updates, links, translations,
 | **Last Processed Commands** | Headset/Bluetooth | unexpected play, pause or skip from headsets and cars ([Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)) |
 | **Bluetooth Absolute Volume status** | Direct Volume Control | whether DVC is active on Bluetooth ([Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)) |
 | **Send Log** | Get Support | sending diagnostics to the developer |
+
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The developer names FFmpeg 8.1.1 and describes the Processing indicator. A diagnostic report should record the app and output details it actually shows.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer also lists Audio Analysis. Record whether it is available and what it reports on a test file before assigning meaning to its output.
 
 ## Writing a useful support request
 

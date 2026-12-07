@@ -2,9 +2,9 @@
 title: "Quick Start"
 document: "Front matter"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -17,7 +17,7 @@ affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp develo
 This page is a short, safe path into the handbook. It does not replace the chapters. Every step links to the chapter that explains it in full, with its evidence labels and limitations.
 
 > [!WARNING]
-> **Unofficial alpha for Poweramp Player build 1031.**
+> **Unofficial alpha.2 draft for Poweramp Player build 1038.** The evidence comes from `build-1038-bundle-play-mod1` (versionCode `1038009`). Universal-build parity is unverified.
 > Not affiliated with or endorsed by the Poweramp developer. Newer builds may differ. Settings descriptions come from the app's resources and do not prove how your device behaves.
 
 ## 1. Before you change anything
@@ -29,6 +29,8 @@ This page is a short, safe path into the handbook. It does not replace the chapt
 > [!CAUTION]
 > **Protect your hearing and your equipment.**
 > Lower the volume of the phone, DAC or amplifier, and take headphones off, before you test volume type, hardware-volume sync, DVC, Bluetooth Absolute Volume, USB DAC or bit-perfect changes. Several of these can jump to full level.
+
+**RESEARCH SUPPORTED:** The in-app changelog’s 1026–1032 group describes a Processing readout in Audio Info. Use it as the app’s diagnostic report. See [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) for what still needs verification.
 
 ## 2. Find your way
 
@@ -47,7 +49,7 @@ This page is a short, safe path into the handbook. It does not replace the chapt
 
 ## 3. Read the labels
 
-Statements carry an evidence label. **APK VERIFIED** means the statement matches the settings resources of build 1031, not that the behaviour was tested. **RESEARCH SUPPORTED** is an interpretation. **GENERAL PRINCIPLE** is background knowledge. **RUNTIME VERIFICATION REQUIRED** means it depends on your device or is not established. A dagger (†) marks a value inferred from option order, which may be wrong. Details: [About This Edition](02%20About%20This%20Edition.md).
+Statements carry an evidence label. **APK VERIFIED** means the statement matches the settings resources of build 1038, not that the behaviour was tested. **RESEARCH SUPPORTED** is an interpretation. **GENERAL PRINCIPLE** is background knowledge. **RUNTIME VERIFICATION REQUIRED** means it depends on your device or is not established. A dagger (†) marks a value inferred from option order, which may be wrong. Details: [About This Edition](02%20About%20This%20Edition.md).
 
 ## 4. Change one thing at a time
 

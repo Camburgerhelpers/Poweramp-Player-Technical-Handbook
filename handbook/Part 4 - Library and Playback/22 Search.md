@@ -3,9 +3,9 @@ title: "Search"
 chapter: 22
 part: "4 — Library and Playback"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -28,7 +28,7 @@ Library search finds tracks, albums, artists and other categories. The search se
 | Search Track Titles Only | `search_track_titles_only` | Switch | Not declared | — | — |
 | Play Tracks Only | `search_play_tracks` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Search Settings](../Appendices/Settings%20Reference/Search%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Search Settings](../Appendices/Settings%20Reference/Search%20Settings.md).*
 
 
 - **Search Categories** opens a selector for the categories included in search. Its options are not declared in the XML.

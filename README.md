@@ -2,13 +2,13 @@
 
 An **unofficial, community-maintained technical handbook** for [Poweramp Player](https://powerampapp.com/), focused on understanding its settings, audio-processing options, output paths, Android integration, and troubleshooting.
 
-> **Release: `v0.1.0-alpha.1` — community alpha.** Documentation baseline: **Poweramp Player APK build 1031**. Technical verification is ongoing, with 59 open runtime questions. Newer builds may differ.
+> **Current edition: `v0.1.0-alpha.2`.** The current evidence baseline is Poweramp Player build 1038. The evidence comes from `build-1038-bundle-play-mod1` (versionCode `1038009`). Universal-build parity is unverified. The published alpha.1 documented build 1031. The register contains 86 open runtime questions.
 
 **Not affiliated with, endorsed by, or maintained by the Poweramp developer.** Poweramp and related trademarks belong to their respective owners. For product support and official downloads, use the [Poweramp website](https://powerampapp.com/) or [official forum](https://forum.powerampapp.com/).
 
 ## What this project covers
 
-The manuscript contains **38 chapters across seven parts**, plus a settings-reference appendix covering **42 identified settings screens** and an index of **452 unique preference keys**.
+The manuscript contains **38 chapters across seven parts**, plus a settings-reference appendix covering **42 identified settings screens** and an index of **472 unique preference keys over 520 declarations**.
 
 Topics include:
 
@@ -59,6 +59,7 @@ The handbook is published as a Docusaurus 3 site via GitHub Pages.
 | [About This Edition](handbook/00%20Front%20Matter/02%20About%20This%20Edition.md) | evidence labels, conventions, how to read the settings tables |
 | [Troubleshooting Guide](handbook/Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md) | symptom-based fixes |
 | [Settings Reference Index](handbook/Appendices/Settings%20Reference/Index.md) · [Preference Key Index](handbook/Appendices/Preference%20Key%20Index.md) · [Glossary](handbook/Appendices/Glossary.md) | reference |
+| [Release Notes — v0.1.0-alpha.2](handbook/RELEASE-NOTES-v0.1.0-alpha.2.md) | changes and verification status |
 | [Release Notes — v0.1.0-alpha.1](handbook/RELEASE-NOTES-v0.1.0-alpha.1.md) | known limitations and verification status |
 | [Runtime Verification Register](handbook/RUNTIME-VERIFICATION-REGISTER.md) | open questions that need device testing |
 
@@ -72,7 +73,7 @@ In particular, do not assume that Bluetooth codec rates, DVC behavior, USB audio
 
 ## Project status and future work
 
-See [ROADMAP.md](ROADMAP.md) for the planned build-1031 alpha, subsequent accuracy corrections, device-tested findings, and a possible build-1035 update.
+See [ROADMAP.md](ROADMAP.md) for review and publication gates and subsequent verification.
 
 ## Found a mistake?
 

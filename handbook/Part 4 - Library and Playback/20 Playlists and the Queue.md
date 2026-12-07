@@ -3,9 +3,9 @@ title: "Playlists and the Queue"
 chapter: 20
 part: "4 — Library and Playback"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -32,7 +32,7 @@ Poweramp distinguishes **playlists**, which are saved lists you build and keep, 
 | Remove Playlist Entries On Track Deletion | `pl_del_entry_w_track` | Switch | On | — | — |
 | Resolve Playlist Entries | `pl_auto_resolve` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Playlist Settings](../Appendices/Settings%20Reference/Playlist%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Playlist Settings](../Appendices/Settings%20Reference/Playlist%20Settings.md).*
 
 
 - **Import System Library Playlists** and **Export Poweramp Playlists** move playlists between Poweramp and the Android media library or files. The file formats and locations used are not declared. **RUNTIME VERIFICATION REQUIRED.**
@@ -63,7 +63,7 @@ Poweramp distinguishes **playlists**, which are saved lists you build and keep, 
 | Never Clear On Add | `queue_never_clear_on_add` | Switch | Off | — | — |
 | Ignore Shuffle | `queue_no_shuffle` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Playback Queue](../Appendices/Settings%20Reference/Playback%20Queue.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Playback Queue](../Appendices/Settings%20Reference/Playback%20Queue.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 **Start Playing Queue** decides when queued tracks take over:
@@ -86,6 +86,8 @@ The declared default is `1`. If the values follow option position (first = `0`),
 - **Clearing:** by default the Queue is cleared only once all its songs have been played. **Always Clear On Add** clears it on every addition. **Never Clear On Add** never clears it on addition, although “Search results playback still clears Queue” ([Chapter 22 — Search](22%20Search.md)). Enable at most one of the two.
 - **Ignore Shuffle:** “Queue is always played in-order. Also affects Search results Shuffle”.
 
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports that a restart or a queue move or removal need no longer start playback automatically. The queue-setting defaults did not change in the XML. Verify startup and queue edits with a disposable list before relying on the reported behaviour.
+
 ## Typical setups
 
 | Habit | Settings |
@@ -97,7 +99,7 @@ The declared default is `1`. If the values follow option position (first = `0`),
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** keys, defaults, options and quoted texts.
 - **RUNTIME VERIFICATION REQUIRED:** import/export formats and paths, the defaults of the insert positions, and what happens if both clear options are enabled.
 

@@ -3,9 +3,9 @@ title: "Scrobbling and App Integration"
 chapter: 33
 part: "6 — Android Integration"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -25,7 +25,7 @@ settings_screens:
 
 # 33. Scrobbling and App Integration
 
-Poweramp exchanges information with other apps in several ways: it scrobbles plays to listening-history services, broadcasts track changes, provides artwork and state through its API, accepts a configurable shutdown broadcast, loads third-party skins and visualization presets, scans third-party track providers, hands lyrics searches to other apps, and exports presets to Poweramp Equalizer. This chapter brings together the integration points declared in build 1031; media buttons and the Now Playing list are covered in Chapters 30 and 32.
+Poweramp exchanges information with other apps in several ways: it scrobbles plays to listening-history services, broadcasts track changes, provides artwork and state through its API, accepts a configurable shutdown broadcast, loads third-party skins and visualization presets, scans third-party track providers, hands lyrics searches to other apps, and exports presets to Poweramp Equalizer. This chapter brings together the integration points declared in build 1038; media buttons and the Now Playing list are covered in Chapters 30 and 32.
 
 ## Scrobbling
 
@@ -34,7 +34,7 @@ Poweramp exchanges information with other apps in several ways: it scrobbles pla
 | Scrobble via Official Last.fm app | `scrobble_to_last_fm` | Switch | Off | — | — |
 | Scrobble via Simple Scrobbler | `scrobble_to_simple_last_fm` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
 
 
 - **Scrobble via Official Last.fm app:** “Scrobble via Last.fm app”.
@@ -52,7 +52,7 @@ Both are off by default, and each needs the named app to be installed and signed
 | Send Album Art for old API | `send_old_api_aa` | Switch | Off | — | — |
 | Shutdown Intent | `shutdown_intent` | Text field | Empty (declared) | Free text | — |
 
-*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
 
 
 - **Metachanged Intent** (on by default): “For external apps”. **GENERAL PRINCIPLE:** “metachanged” broadcasts are a de facto convention that dates back to the old AOSP Music app. They are not a formal platform API. Scrobblers and automation tools use them to learn the current track.

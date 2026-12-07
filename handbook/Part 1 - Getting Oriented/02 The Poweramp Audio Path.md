@@ -3,9 +3,9 @@ title: "The Poweramp Audio Path"
 chapter: 2
 part: "1 — Getting Oriented"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -76,6 +76,10 @@ The equalizer settings screen is not on this hub. See [Chapter 04 — Equalizer 
 
 Use it whenever a chapter of this handbook says that behaviour depends on the device. The settings tell you what Poweramp has been *asked* to do. Audio Info is where the app reports what it is *doing*.
 
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The developer describes a Processing indicator in Audio Info. Read it as the app’s report about processing, without treating it as a measured fidelity score.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer also lists Audio Analysis and an Audio Info readout for the ReplayGain actually applied. Verify the analysis entry point and the readout against a controlled track before drawing conclusions about gain or processing.
+
 ## Where the system can change your signal
 
 Several APK texts warn that something outside Poweramp's own settings can override them. These are among the most practically useful declarations in the build:
@@ -89,6 +93,8 @@ Several APK texts warn that something outside Poweramp's own settings can overri
 | “Output driver can override this setting” | Resampler | The chosen dither may not be the dither actually used. |
 
 **Android MusicFX** is the system audio-effects panel. Poweramp can expose a button for it with **MusicFX** (Off by default). MusicFX is a separate effect chain, not Poweramp's equalizer. Keep it in mind whenever you measure or compare.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The developer names a USB Exclusive driver and describes reconfiguring the audio engine when the route or codec changes. Check the actual driver choices and transitions on the device. The Reconfiguration Delay declaration alone does not establish when the engine reloads.
 
 ## Processing modes compared
 
@@ -120,6 +126,8 @@ Before you troubleshoot or tune, record the current state so every change can be
 - **APK VERIFIED:** hub entries and summaries, Audio Info access, all quoted warnings, the MusicFX option and its default.
 - **GENERAL PRINCIPLE:** the generic structure of a digital playback chain.
 - **RUNTIME VERIFICATION REQUIRED:** the internal ordering of Poweramp's DSP stages, the fields Audio Info shows, and when each system-level override applies on a particular device.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The changelog identifies FFmpeg 8.1.1. The settings resources cannot confirm the version used by the running decoder.
 
 ## Related
 

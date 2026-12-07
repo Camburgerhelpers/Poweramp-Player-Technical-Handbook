@@ -3,9 +3,9 @@ title: "Headphones and Hardware Buttons"
 chapter: 17
 part: "3 — Outputs and Devices"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -30,7 +30,7 @@ Headphones and other external controls reach Poweramp in two ways: as **connecti
 | Pause On Headset Disconnect | `pause_on_headset` | Switch | Not declared | — | — |
 | Pause On USB DAC connection | `pause_on_usb_connection` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).*
 
 
 | Event | Setting | APK text |
@@ -41,6 +41,8 @@ Headphones and other external controls reach Poweramp in two ways: as **connecti
 | USB DAC connected | Pause On USB DAC connection | pausing as a USB DAC connects can prevent loud initialization noise |
 
 **Pause On Headset Disconnect** is your protection against music suddenly playing from the loudspeaker. Keep it on. **RUNTIME VERIFICATION REQUIRED:** whether resume-on-connect fires only after a disconnect-pause or on any connection.
+
+The DAP-specific wired label appears in both build 1031 and build 1038 resources. The profile that displays it and its relationship to headset connection events require device verification.
 
 ## Media buttons
 
@@ -54,7 +56,7 @@ Headphones and other external controls reach Poweramp in two ways: as **connecti
 | Ignore Repeat/Shuffle | `bt_ignore_repeat_shuffle` | Switch | Not declared | — | — |
 | Disable Default Long Press | `no_android_long_press` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 - **Respond To Buttons:** “Enable Headset/Bluetooth controls”. It is the master switch. **Strict Resume/Pause/Stop**, **Beep** and **Vibrate** depend on it.
@@ -74,7 +76,7 @@ Headphones and other external controls reach Poweramp in two ways: as **connecti
 | Beep More | `beep_more` | Switch | Not declared | — | Beep (`headset_beep`) |
 | Vibrate | `headset_vibrate` | Switch | Not declared | — | Respond To Buttons (`enable_headset_controls`) |
 
-*Source: APK build 1031 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).*
 
 
 **Beep More:** “Beep on all commands, such as from notifications or other controls”. Feedback is a simple way to confirm that a button press reached Poweramp at all.
@@ -83,12 +85,13 @@ Headphones and other external controls reach Poweramp in two ways: as **connecti
 
 | Setting | Key | Type | Declared default | Values / range | Depends on |
 |---|---|---|---|---|---|
-| Change Tracks By Long Volume Keys Press | `long_volume_controls` | Switch | Off | — | — |
+| Grant via Shizuku <sup>Experiment</sup> | `_long_volume_shizuku_grant` | Action | — | — | — |
+| Change Tracks By Long Volume Keys Press <sup>Experiment</sup> | `long_volume_controls` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
 
 
-This lives on **Settings › Misc › Volume Keys Long Press**. The Headset screen links to it (“Press here for Volume keys long press option”). A hint row (`volume_keys_long_press_hint`) on that screen has runtime text. **RUNTIME VERIFICATION REQUIRED:** whether it works with the screen off and which key maps to next or previous. **GENERAL PRINCIPLE:** on many Android versions, long-press volume-key handling with the screen off needs special system support.
+This lives in **Settings › Misc › Volume Keys Long Press**. Build 1038 marks the track-change switch **Experiment** and adds **Grant via Shizuku** (`_long_volume_shizuku_grant`). The in-app explanation identifies Shizuku, ADB and a shell command as activation routes for the Android 8+ volume-key API. The grant action has no declared default. **RUNTIME VERIFICATION REQUIRED:** prerequisites, success or error states, operation with the screen off, and key direction.
 
 ## Diagnosing unexpected commands
 
@@ -105,7 +108,7 @@ This lives on **Settings › Misc › Volume Keys Long Press**. The Headset scre
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** all keys, texts, dependencies and the ignore window range; the cross-screen link to volume-key long press.
 - **GENERAL PRINCIPLE:** media-button sources and screen-off volume-key limits.
 - **RUNTIME VERIFICATION REQUIRED:** defaults (none declared), the selection semantics of the button lists, Last Processed Commands content, and screen-off volume-key behaviour.

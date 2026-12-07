@@ -3,9 +3,9 @@ title: "Lyrics Settings"
 screen_id: "ui_lyrics"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -51,7 +51,7 @@ Lyrics access from the Player Screen, display size and offset, external lyrics a
 
 ## Entry details
 
-**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1038. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
 
 ### 1. Lyrics Swipe Up
 
@@ -122,6 +122,7 @@ Lyrics access from the Player Screen, display size and offset, external lyrics a
 - **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
 - **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
 - **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Build 1038 changes image alignment in the accompanying hint. Declared choices and stored values are unchanged.
 
 ### 7. Preferred Lyrics App
 

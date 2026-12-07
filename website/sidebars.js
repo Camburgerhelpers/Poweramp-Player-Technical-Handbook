@@ -340,6 +340,11 @@ const sidebars = {
       items: [
         {
           type: 'doc',
+          id: 'RELEASE-NOTES-v0.1.0-alpha.2',
+          label: 'Release Notes (v0.1.0-alpha.2 draft)',
+        },
+        {
+          type: 'doc',
           id: 'RELEASE-NOTES-v0.1.0-alpha.1',
           label: 'Release Notes (v0.1.0-alpha.1)',
         },

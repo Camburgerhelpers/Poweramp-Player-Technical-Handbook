@@ -3,9 +3,9 @@ title: "Browsing the Library"
 chapter: 19
 part: "4 — Library and Playback"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -33,12 +33,16 @@ The library is browsed through categories: Folders, Folders Hierarchy, Albums, A
 | Header Buttons | `list_header_buttons` | List | Not declared | Disabled; Enabled (positional†) | — |
 | Bottom Buttons | `list_bottom_toolbar` | List | Not declared | Disabled; Semi-transparent; Enabled (positional†) | — |
 
-*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 - **Library List Options:** “Select top visible Library categories. Also available from Library header menu”.
 - **A-Z Scroll** and **Localized A-Z Scroll** control the alphabetical scroller. The localized version adds the alphabet of the selected UI language.
 - **Header Buttons** and **Bottom Buttons** choose where list actions (play, shuffle and so on) appear. The bottom buttons are shown “when header is scrolled away or header buttons are disabled”. The raw XML title attribute of both entries holds an option array, so the titles and option labels shown here are a research interpretation. The exact in-app labels are **RUNTIME VERIFICATION REQUIRED**.
+
+Chapter 27 lists the four 1038 list-background multipliers. They depend on **List Background** and are separate from the global background controls.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer lists Blended and Blended Lists options for the built-in skin. Check their availability and relationship to the list-background controls on the device.
 
 ## Track labels
 
@@ -50,7 +54,7 @@ The library is browsed through categories: Folders, Folders Hierarchy, Albums, A
 | Hide Unknown Album | `hide_unknown_album` | Switch | On | — | — |
 | Hide Unknown Artist <sup>Feature Pack</sup> | `hide_unknown_artist` | Switch | Off | — | Hide Unknown Album (`hide_unknown_album`) |
 
-*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 **Show Track Number** options:
@@ -72,7 +76,7 @@ The library is browsed through categories: Folders, Folders Hierarchy, Albums, A
 | Click Restarts Track | `list_action_resets` | Switch | Off | — | — |
 | Delete Action | `enable_deletion` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+*Source: APK build 1038 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
 
 
 - **Play and go to Main UI** — stored value `1`
@@ -81,6 +85,8 @@ The library is browsed through categories: Folders, Folders Hierarchy, Albums, A
 
 - **Click Restarts Track:** “If disabled, continue playing the same track, but still change category and re-shuffle if needed”.
 - **Delete Action:** “Enable the Delete menu action that deletes song files (after confirmation)”. Turn it off if you never want file deletion available from menus.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports a Share item in the track menu. Chapter 26 distinguishes that menu from the configurable long-press action.
 
 ## Albums and artists
 
@@ -91,7 +97,7 @@ The library is browsed through categories: Folders, Folders Hierarchy, Albums, A
 | Album Artist Label for Albums | `use_albumartist_albums` | Switch | Off | — | — |
 | Album Artist Label for Album Artist Tracks | `use_albumartist_albumartists` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+*Source: APK build 1038 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
 
 
 - **Join Albums** (on by default): “If disabled, separate albums are shown for tracks without album artist tag”. **GENERAL PRINCIPLE:** compilations and soundtracks tagged without a consistent Album Artist split into one “album” per track artist unless joined. Tagging Album Artist properly (for example “Various Artists”) is the robust fix.
@@ -105,7 +111,7 @@ The library is browsed through categories: Folders, Folders Hierarchy, Albums, A
 | Folders Hierarchy Immediate Root | `root_hier_immediate` | Switch | Off | — | — |
 | Hierarchy Files Zoom Level | `hier_files_zoom` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+*Source: APK build 1038 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
 
 
 - **No “Play All Categories” For Hier Folders:** this prevents Play All Categories when folder-hierarchy playback begins from a list-header button.
@@ -122,7 +128,7 @@ The library is browsed through categories: Folders, Folders Hierarchy, Albums, A
 | Show CUE Disc Image Files | `show_cue_source` | Switch | Off | — | — |
 | Stream Name In Title | `stream_name_in_title` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+*Source: APK build 1038 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
 
 
 - **Don't Ignore Articles For Sort:** “Don't ignore articles ("the", "a", "an") in the beginning of albums, artists, and composers”. By default “The Beatles” sorts under B.
@@ -131,7 +137,7 @@ The library is browsed through categories: Folders, Folders Hierarchy, Albums, A
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** keys, defaults, options and quoted texts.
 - **RESEARCH SUPPORTED:** the two resolved list titles (Header Buttons, Bottom Buttons).
 - **RUNTIME VERIFICATION REQUIRED:** defaults of Header and Bottom Buttons and Stream Name In Title (none declared), the categories available in Library List Options, and Feature Pack gating of Hide Unknown Artist.

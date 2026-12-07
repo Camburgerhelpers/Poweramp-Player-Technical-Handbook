@@ -3,9 +3,9 @@ title: "Volume Control and DVC"
 chapter: 3
 part: "2 — Sound and Audio Processing"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -21,7 +21,7 @@ settings_screens:
 
 # 03. Volume Control and DVC
 
-Volume in Poweramp can be set inside the player's own processing chain (Direct Volume Control, DVC) or left to Android and the connected hardware. Which of the two is active decides how much headroom the equalizer has, whether high-resolution output is possible on some devices, and how Bluetooth headsets behave. This chapter covers DVC and every other volume-related setting in build 1031.
+Volume in Poweramp can be set inside the player's own processing chain (Direct Volume Control, DVC) or left to Android and the connected hardware. Which of the two is active decides how much headroom the equalizer has, whether high-resolution output is possible on some devices, and how Bluetooth headsets behave. This chapter covers DVC and every other volume-related setting in build 1038.
 
 ## What DVC is
 
@@ -45,10 +45,11 @@ Volume in Poweramp can be set inside the player's own processing chain (Direct V
 |---|---|---|---|---|---|
 | Enable Direct Volume Control | `dvc_enabled` | Switch | On | — | — |
 | No DVC for Bluetooth Absolute Volume | `no_dvc_bt_absvol` | Switch | On | — | Enable Direct Volume Control (`dvc_enabled`) |
+| Allow DVC via Shizuku <sup>Experiment</sup> | `peq_shizuku_absvol` | Switch | Not declared | — | — |
 | No DVC - Preamp Reduction | `no_dvc_gain_mb` | Knob | −6.0 dB (`-600`) | −10.0 dB to 0.0 dB, step 0.5 dB | — |
 | Compensate DVC Volume | `compensate_dvc_vol` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md).*
+*Source: APK build 1038 settings XML — reference: [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md).*
 
 
 ### Bluetooth Absolute Volume
@@ -68,6 +69,8 @@ Practical reading: with the defaults, DVC is **not** used for Bluetooth outputs 
 > **Volume probing**
 > The APK states that Absolute Volume detection “may temporarily change volume for a few seconds on Bluetooth connection” and that volume “may be constantly changed and probed” while the DVC settings page is open. Keep headphones off your ears or the volume low while you test.
 
+**APK VERIFIED:** Build 1038 declares an experimental **Allow DVC via Shizuku** switch in Direct Volume Control (`peq_shizuku_absvol`) and a separate per-output switch (`shizuku_absvol`). The first has an additional untitled information row. Both have companion status and information rows. The app describes using an active Shizuku service to disable Bluetooth Absolute Volume and notes that the headset can then have its own level control. **RUNTIME VERIFICATION REQUIRED:** device support, global versus per-output precedence, the effective initial states, and what restores Absolute Volume.
+
 ### Preamp reduction when DVC is off
 
 **No DVC - Preamp Reduction** ranges −10.0 dB to 0.0 dB, step 0.5 dB, default −6.0 dB. The APK frames the trade-off directly: the reduction “allows equalization/basses without distortion”, and setting it to 0 dB matches “other players’ volume, though this makes equalization less effective”. It is “applied only when DVC is disabled for any reason”, which includes the automatic Bluetooth case above.
@@ -77,9 +80,13 @@ Practical reading: with the defaults, DVC is **not** used for Bluetooth outputs 
 
 **No Headroom Gain Reduction** on the per-output screen removes this reduction for one output entirely, with the APK warning that it “may cause distortion for high equ/tone gains”.
 
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The range of ±24 dB in the changelog refers to the main EQ preamp. The separate No DVC preamp reduction and ReplayGain ranges keep their XML declarations.
+
 ### Android 15+ low-volume compensation
 
 **Compensate DVC Volume**: the setting addresses detected low DVC volume on certain Android 15-or-newer firmware. It is a targeted workaround, off by default, and the APK says it acts only when the issue is detected. It is not a loudness boost.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports an AAC/SBC silence workaround for some Android 17 updates, including Samsung One UI 9.0. It involves DVC volume compensation. Trigger conditions and whether the setting visibly changes are open.
 
 ## Per-output volume settings
 
@@ -91,8 +98,10 @@ These live on the options screen for each output category ([Chapter 12 — Choos
 | No Headroom Gain Reduction <sup>non-persistent</sup> | `no_headroom` | Switch | Not declared | — | — |
 | Volume Type <sup>non-persistent</sup> | `volume_type` | List | Not declared | Auto/Hardware = `0`; Software = `1` | — |
 | Synchronize Hardware Volume <sup>non-persistent</sup> | `sync_hw_volume` | Switch | Not declared | — | — |
+| Restore Hardware Volume On Release <sup>non-persistent</sup> | `restore_hw_volume` | Switch | Not declared | — | — |
+| Allow DVC via Shizuku <sup>Experiment, non-persistent</sup> | `shizuku_absvol` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 **Volume Type** chooses between:
@@ -108,6 +117,10 @@ The hint row adds two facts: many USB DACs have independent level controls that 
 > **Unexpected maximum volume**
 > With synchronization off, the APK warns that a device's current hardware volume “typically defaults to MAXIMUM”. Turn the amplifier or DAC down before the first connection after changing this setting.
 
+**Restore Hardware Volume On Release** and the per-output **Allow DVC via Shizuku** both declare `android:persistent="false"` and omit a default. The restore hint describes a condition involving **Synchronize Hardware Volume**. There is no declared XML dependency for the restore switch. Which DAC level returns on release or reconnection requires a device test at low volume. See Chapter 13 for the USB context.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports making **No Headroom Gain Reduction** available on DAPs without DVC. The key is unchanged. Check availability and actual gain on the specific route before relying on it.
+
 ## Volume steps, the volume panel and volume-key actions
 
 | Setting | Key | Type | Declared default | Values / range | Depends on |
@@ -116,12 +129,14 @@ The hint row adds two facts: many USB DACs have independent level controls that 
 | Volume Panel | `volume_popup` | Switch | Not declared | — | — |
 | Pause/Resume on Volume <sup>Experiment</sup> | `pause_on_volume` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md).*
+*Source: APK build 1038 settings XML — reference: [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md).*
 
 
 **Volume Levels** sets the number of volume steps. The stored values for 50, 75 and 100 are 51, 76 and 101. **RESEARCH SUPPORTED:** these are most likely position counts including zero. More steps give finer control, not better fidelity. **Pause/Resume on Volume** is marked *Experiment* and, per the APK, “works when the Poweramp UI or notification is visible”.
 
 Changing tracks with a long press of the volume keys (**Change Tracks By Long Volume Keys Press**) is described in [Chapter 17 — Headphones and Hardware Buttons](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md).
+
+The volume-key shortcut is marked **Experiment** in 1038, and Misc › Volume Keys Long Press adds **Grant via Shizuku**. Chapter 17 separates the action from the track-change switch and the Bluetooth DVC controls.
 
 ## Choosing a configuration
 

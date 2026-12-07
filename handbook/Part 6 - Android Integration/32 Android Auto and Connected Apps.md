@@ -3,9 +3,9 @@ title: "Android Auto and Connected Apps"
 chapter: 32
 part: "6 — Android Integration"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -31,7 +31,7 @@ Poweramp publishes its playback state, artwork and library to other devices and 
 | Album Art for Tracks | `mb_a_aa_tracks` | Switch | On | — | — |
 | Buttons | `buttons` | Link | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
 
 
 - **Grid View for Categories:** Android Auto categories can use grids, and an already open category may need reopening.
@@ -45,7 +45,7 @@ Poweramp publishes its playback state, artwork and library to other devices and 
 |---|---|---|---|---|---|
 | Now Playing List For Connected Devices/Apps | `send_mediasession_q` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
 
 
 connected media clients can request a Now Playing list or queue, which Poweramp may enable automatically. Poweramp turns this on by itself when a device or app requests the list. Turning it off may hide the queue view on a watch or in Android Auto until the next request.
@@ -60,7 +60,7 @@ connected media clients can request a Now Playing list or queue, which Poweramp 
 | Show Default Image | `ls_default_aa` | Switch | Off | — | — |
 | Send High Resolution Album Art | `aa_hi_res_for_apis` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md), [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md), [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md).*
 
 
 | Problem | Setting | APK text |
@@ -81,14 +81,20 @@ Head units vary widely in the commands they send. These options, covered in [Cha
 | Ignore Bluetooth Commands | `ignore_bt_sec` | Slider | Not declared | 0 sec to 20 sec, step not declared (labels “0” … “20”) | — |
 | Ignore Repeat/Shuffle | `bt_ignore_repeat_shuffle` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).*
 
 
 Use **Last Processed Commands** (Headset/Bluetooth) to see what the car sends before you change anything. That screen is outside the extracted evidence, so its exact content is **RUNTIME VERIFICATION REQUIRED**.
 
+**Save Settings More Often** (`save_prefs_more_often`) is declared off. The app describes it as a way to retain more settings when the head unit stops playback abruptly. Save frequency, state coverage and overhead require verification. See Chapter 35.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports sending genre over AVRCP. Whether the head unit displays it remains a receiver-specific question.
+
 ## What happens in Android Auto itself
 
 **GENERAL PRINCIPLE.** Android Auto renders its own interface from the media browser tree and the media session. Layout, how many items fit, and driver-distraction limits are set by Android Auto, not by Poweramp. Poweramp's options decide what it *offers*: grid or list presentation, images, the queue, and custom actions.
+
+Chapter 30 lists the updated **Dislike** action for the six notification slots. What Android Auto shows for these choices still depends on the integration and needs a device check.
 
 ## Evidence and limitations
 

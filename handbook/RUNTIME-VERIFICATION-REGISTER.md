@@ -1,12 +1,12 @@
 # Runtime Verification Register
 
-**Poweramp Player Technical Handbook · APK build 1031 · v0.1.0-alpha.1 · unofficial community alpha · build date 2026-10-21**
+**Poweramp Player Technical Handbook · APK build 1038 · v0.1.0-alpha.2 draft · unofficial community alpha · build date 2026-12-05**
 
 > [!NOTE]
 > **Still maintained for v0.1.0-alpha.1.**
 > The open questions below remain open in the current alpha ([Release Notes — v0.1.0-alpha.1](RELEASE-NOTES-v0.1.0-alpha.1.md)). Section F lists questions added during alpha preparation. Device test results for any item are welcome.
 
-This is the QA document for limitations that remain open. Each item is a question that the APK 1031 settings evidence cannot answer and that needs a test on a device. The chapters label the corresponding statements **RUNTIME VERIFICATION REQUIRED**.
+This is the QA document for limitations that remain open. Each item is a question that the settings evidence cannot answer and that needs a test on a device. The chapters label the corresponding statements **RUNTIME VERIFICATION REQUIRED**.
 
 ## A. Open questions
 
@@ -108,16 +108,17 @@ This is the QA document for limitations that remain open. Each item is a questio
 | RV-052 | Update checker availability per edition; Send Log contents | `check_updates`, `send_log` | Compare editions. |
 | RV-053 | Purpose of Override Region and Migrate Data; OP framerate API | `override_region`, `migrate_data_29`, `op_framerate` | Developer documentation or testing. |
 
-## B. Switches and adjustable settings with no declared default (119)
+## B. Switches and adjustable settings with no declared default (129)
 
 Their effective initial value must be observed on a device. The screen links lead to the reference pages.
 
 | Screen | Keys |
 |---|---|
-| [`aa_bg`](Appendices/Settings%20Reference/Background%20Appearance%20Settings.md) | `aa_blur_enabled`, `list_aa_blur_enabled`, `lyrics_aa_blur_enabled`, `aa_bg_gradient`, `aa_bg_gradient_for_list` |
+| [`aa_bg`](Appendices/Settings%20Reference/Background%20Appearance%20Settings.md) | `aa_blur_enabled`, `list_aa_blur_enabled`, `lyrics_aa_blur_enabled`, `aa_bg_gradient`, `aa_bg_gradient_for_list`, `list_aa_blur_intensity_mult`, `list_aa_blur_mult`, `list_aa_blur_saturation_mult`, `list_aa_blur_scale_mult` |
 | [`audio_bit_perfect`](Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) | `global_pipeline64`, `global_follow_sr`, `global_dsd_remaster`, `global_perfect_bit_perfect` |
+| [`audio_dvc`](Appendices/Settings%20Reference/Direct%20Volume%20Control.md) | `peq_shizuku_absvol` |
 | [`audio_equ`](Appendices/Settings%20Reference/Equalizer%20Settings.md) | `_autosave`, `suggest_autoeq` |
-| [`audio_output_device_opts`](Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | `output_api`, `sample_rate`, `allowed_srs`, `set_codec_sr`, `prefer_base_rate`, `sample_fmt`, `pipeline64`, `dsd_remaster`, `dsd_remaster_sample_rate`, `dsd_remaster_allow_48k`, `perfect_bit_perfect`, `volume_type`, `sync_hw_volume`, `float`, `reconfig_delay_ms`, `pause_usb_release`, `play_silence_in_background`, `allow_dsd_dop`, `prefer_dsd_raw`, `warmup`, `pcm_dsd_extra_warmup`, `target_alt_sr_quirk`, `force_usb_full_speed`, `cc_force_aa`, `cc_show_meta`, `no_dvc`, `no_headroom`, `no_equ`, `no_duck`, `no_af` |
+| [`audio_output_device_opts`](Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | `output_api`, `sample_rate`, `allowed_srs`, `set_codec_sr`, `prefer_base_rate`, `sample_fmt`, `pipeline64`, `dsd_remaster`, `dsd_remaster_sample_rate`, `dsd_remaster_allow_48k`, `perfect_bit_perfect`, `volume_type`, `sync_hw_volume`, `float`, `reconfig_delay_ms`, `pause_usb_release`, `play_silence_in_background`, `allow_dsd_dop`, `prefer_dsd_raw`, `warmup`, `pcm_dsd_extra_warmup`, `target_alt_sr_quirk`, `force_usb_full_speed`, `cc_force_aa`, `cc_show_meta`, `no_dvc`, `no_headroom`, `no_equ`, `no_duck`, `no_af`, `dsd_remaster_gain_mb`, `restore_hw_volume`, `shizuku_absvol` |
 | [`audio_outputs_tweaks`](Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md) | `usb_activity`, `force_no_speaker` |
 | [`audio_tweaks`](Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md) | `volume_popup`, `pause_on_volume`, `force_audio_on_focus`, `mod_gain_mb`, `mod_separation` |
 | [`general`](Appendices/Settings%20Reference/About%20Poweramp.md) | `check_updates`, `check_beta_updates` |
@@ -136,7 +137,7 @@ Their effective initial value must be observed on a device. The screen links lea
 | [`ui_mediaactions`](Appendices/Settings%20Reference/Media%20Buttons%20and%20Actions.md) | `notify_action1`, `notify_action2`, `notify_action3`, `notify_action4`, `notify_action5`, `notify_action6` |
 | [`ui_notify`](Appendices/Settings%20Reference/Notification%20Settings.md) | `notify_prio`, `keep_notification`, `notify_resume`, `keep_service`, `no_keep_notif_on_dscn` |
 | [`ui_player`](Appendices/Settings%20Reference/Player%20Screen.md) | `sub_aa_buttons_no_gap`, `sub_aa_buttons_no_lp_edit`, `hide_menu`, `menu_button_long_press`, `main_lyrics_button`, `line2_click`, `line2_long_click` |
-| [`vis`](Appendices/Settings%20Reference/Visualization%20Settings.md) | `enable_vis`, `vis_ignore_touch_faded` |
+| [`vis`](Appendices/Settings%20Reference/Visualization%20Settings.md) | `enable_vis`, `vis_ignore_touch_faded`, `vis_keep_screen`, `vis_panel_visible` |
 
 ## C. Lists without declared stored values (positional mapping †)
 
@@ -163,3 +164,37 @@ Their effective initial value must be observed on a device. The screen links lea
 | RV-057 | Does the preamp reduction apply when DVC is disabled automatically for Bluetooth Absolute Volume? | `no_dvc_bt_absvol`, `no_dvc_gain_mb` | Level comparison with the knob at −6 dB and 0 dB on an Absolute Volume headset. |
 | RV-058 | With Permanent Audio Focus Change off, do both players remain audible on Android 12 and later? | `af_permanent` | Start a second media app on Android 11 and on Android 12+. |
 | RV-059 | Does Import Ratings change ratings when a playlist file is merely opened from a file manager? | `pl_import_ratings` | Open an old playlist with different ratings; compare. |
+
+## G. Questions added for v0.1.0-alpha.2 (draft)
+
+All 27 questions below are open. Use a dedicated test profile and fixture media. Record the exact build and variant, Android version, device, output route, equipment and applicable entitlement. The release candidate is based on static resources and the in-app changelog.
+
+| ID | Open question | Suggested observation |
+|---|---|---|
+| RV-060 | How do the global and output Shizuku DVC switches interact with Bluetooth Absolute Volume and separate headset volume? | Use a test profile to compare service and permission states. Capture both switches, all companion rows, and volume and DVC status. |
+| RV-061 | What does Grant via Shizuku need, and does the experimental shortcut work with the screen on and off? | Record service and grant state, results and errors, button direction and Last Processed Commands. |
+| RV-062 | How does the DSD Remaster Gain knob map to level and per-output storage? | Use a test DAC and controlled level, compare displayed and effective gain, and check reload, clipping and bit-perfect interaction. |
+| RV-063 | What volume is restored when a USB device is released or reconnected? | Use low output and compare synchronization on/off, both release paths and reconnection. |
+| RV-064 | How do the four List Background controls behave across skin, visibility and persistence conditions? | Capture each value with the parent switches on and off and after relaunch. |
+| RV-065 | How do the tracker interpolation values affect playback, quality and CPU? | Use a synthetic module and known output. Verify choices and startup value before measuring. |
+| RV-066 | What settings persist after abrupt termination with Save Settings More Often? | Use a dedicated profile and controlled process stops. Check stored categories, timing and overhead. |
+| RV-067 | When is UI Scale available and how does it affect layout? | Check legitimate entitlement contexts, boundary values, rotation and restart. |
+| RV-068 | How do the visualization screen-on toggle and panel settings work together? | Check timeout, panel visibility, slider enablement and persistence, separately from global and lyrics settings. |
+| RV-069 | How does the placement of the Lyrics Size hint illustration render? | Inspect the device view and confirm gesture and size choices. |
+| RV-070 | Where are the Dislike labels shown and what do existing rating states do? | Observe all six slots, menu action, rating type and visualization filtering on test content. |
+| RV-071 | What is the actual Wait For Storage timeout on a late mount? | Delay an expendable test source, observe timeout and resume, and record startup conditions. |
+| RV-072 | Which configurations offer USB Exclusive and how does reconfiguration work? | Capture actual driver choices, Audio Info and transitions on a test route. |
+| RV-073 | What physical gain and UI range does the main Equalizer preamp use? | Compare the main EQ range and measured reduction or boost separately from ReplayGain. |
+| RV-074 | Which FFmpeg version and WebM combinations can be verified? | Check available decoder diagnostics and scan and play small files with known codecs. |
+| RV-075 | When does a wired output use the DAP-specific label? | Compare ordinary wired and DAP profiles, output navigation and headset controls. |
+| RV-076 | What do Audio Info’s Processing and applied-ReplayGain fields mean on actual output? | Compare controlled tags, limiting and bit-perfect paths against display and controlled output. |
+| RV-077 | Which Samsung Flip configurations show cover-screen widgets? | Check artwork and controls on a compatible phone and record device and OS. |
+| RV-078 | Where is Audio Analysis available, what does it do, and is entitlement required? | Check Info/Tags and Audio Info on fixtures, observe available metrics and any file writes, and test with legitimate entitlement states. |
+| RV-079 | Which skins and orientations offer Blended and Blended Lists? | Capture list and player layouts and compare them with the four background controls. |
+| RV-080 | How did the Low Pass gain change and which presets are adjusted? | Compare controlled response and disposable preset copies across versions. |
+| RV-081 | When does the Android 17 AAC/SBC workaround run, and what does it change? | Use affected and control devices, record vendor build, codec and DVC/compensation state, and observe silence or recovery. |
+| RV-082 | Which LG custom ROM and DAC combinations provide DSD64/128 DoP? | Check supported hardware, rate, format and stability with DAC evidence. |
+| RV-083 | When does queue playback stay stopped after a restart or a queue edit? | Use a disposable queue and repeat moves and removals from paused and playing states. |
+| RV-084 | When can a DAP without DVC use No Headroom Gain Reduction? | Observe control availability and effective gain at low level. |
+| RV-085 | Which receivers get genre metadata over AVRCP? | Log metadata sent for a tagged test track and record the receiver’s separate display. |
+| RV-086 | What does Share in the track menu pass to Android? | Inspect fixture payload, location and access without sending the track. Compare the long-press action. |

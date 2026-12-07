@@ -3,9 +3,9 @@ title: "Notifications and Media Buttons"
 chapter: 30
 part: "6 — Android Integration"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -28,7 +28,7 @@ Poweramp's media notification is the main control surface outside the app. It dr
 | Notification Colors | `notification_colors` | List | `0` → Auto† | Auto; Black; White (positional†) | — |
 | Colorize Notification | `notify_colorize` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 **Notification Type:**
@@ -53,7 +53,7 @@ The declared default `0` is **Auto** under the inferred † mapping (unverified)
 | Show Previous Track Action (<<) | `notify_prefer_nav` | Switch | Off | — | — |
 | Notification Priority | `notify_prio` | List | Not declared | Max = `2`; High = `1`; Default = `0`; Low = `-1`; Min = `-2` | — |
 
-*Source: APK build 1031 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).*
 
 
 - **Navigate to the List:** “Notification navigates to the current list on touch”.
@@ -69,7 +69,7 @@ The declared default `0` is **Auto** under the inferred † mapping (unverified)
 | Keep Service | `keep_service` | Switch | Not declared | — | — |
 | Remove Notification on Disconnection | `no_keep_notif_on_dscn` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).*
 
 
 - **Keep Notification:** “Notification stays even if Poweramp paused in its UI, when playback auto-ends, etc”.
@@ -83,14 +83,14 @@ These options trade convenience against clutter and battery. Their background-op
 
 | Setting | Key | Type | Declared default | Values / range | Depends on |
 |---|---|---|---|---|---|
-| Button 1 | `notify_action1` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
-| Button 2 | `notify_action2` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
-| Button 3 | `notify_action3` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
-| Button 4 | `notify_action4` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
-| Button 5 | `notify_action5` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
-| Button 6 | `notify_action6` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 1 | `notify_action1` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Dislike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 2 | `notify_action2` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Dislike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 3 | `notify_action3` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Dislike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 4 | `notify_action4` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Dislike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 5 | `notify_action5` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Dislike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 6 | `notify_action6` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Dislike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
 
-*Source: APK build 1031 settings XML — reference: [Media Buttons and Actions](../Appendices/Settings%20Reference/Media%20Buttons%20and%20Actions.md).*
+*Source: APK build 1038 settings XML — reference: [Media Buttons and Actions](../Appendices/Settings%20Reference/Media%20Buttons%20and%20Actions.md).*
 
 
 Each button can be set to one of these actions. Stored values are listed because they are **not** in label order:
@@ -100,8 +100,8 @@ Each button can be set to one of these actions. Stored values are listed because
 - **Shuffle** — stored value `2`
 - **Close** — stored value `3`: Pause player and remove the notification
 - **Like** — stored value `4`
-- **Unlike** — stored value `5`
-- **Rating** — stored value `6`: Rating is switched between Like/Unlike/None
+- **Dislike** — stored value `5`
+- **Rating** uses stored value `6`. The app describes cycling among Like, Dislike and no rating. Verify the cycle independently for each button slot.
 - **-10** — stored value `8`
 - **+10** — stored value `7`
 - **Prev. category** — stored value `10`
@@ -113,7 +113,7 @@ Buttons 1–2 are grouped under “Notification/Android Auto”, and Buttons 3�
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** keys, options, stored values, summaries and texts; the button grouping.
 - **RESEARCH SUPPORTED:** which surfaces show Buttons 3–6.
 - **GENERAL PRINCIPLE:** Android media notification and media-control behaviour.

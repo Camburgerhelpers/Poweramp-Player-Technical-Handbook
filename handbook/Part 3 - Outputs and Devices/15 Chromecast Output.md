@@ -3,9 +3,9 @@ title: "Chromecast Output"
 chapter: 15
 part: "3 — Outputs and Devices"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -19,7 +19,7 @@ settings_screens:
 
 # 15. Chromecast Output
 
-Poweramp can send playback to Google Cast (Chromecast) receivers: Chromecast devices, Cast-enabled speakers and TVs. Build 1031 declares a small set of Chromecast settings: where the Cast button appears, what metadata and artwork are sent, and how audio focus is handled. Much of Cast behaviour is decided by the receiver and the network, and the extracted evidence is correspondingly limited. This chapter documents what is declared and states plainly what is not.
+Poweramp can send playback to Google Cast (Chromecast) receivers: Chromecast devices, Cast-enabled speakers and TVs. Build 1038 declares a small set of Chromecast settings: where the Cast button appears, what metadata and artwork are sent, and how audio focus is handled. Much of Cast behaviour is decided by the receiver and the network, and the extracted evidence is correspondingly limited. This chapter documents what is declared and states plainly what is not.
 
 ## Getting the Cast button
 
@@ -27,7 +27,7 @@ Poweramp can send playback to Google Cast (Chromecast) receivers: Chromecast dev
 |---|---|---|---|---|---|
 | Chromecast Button | `cc_button` | List | Player Screen (`1`) | Disabled = `0`; Player Screen = `1`; Player Screen Button = `4`; Main Menu = `2`; Player Screen and Main Menu = `3` | — |
 
-*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
+*Source: APK build 1038 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
 
 
 - **Disabled** — stored value `0`
@@ -47,7 +47,7 @@ The Chromecast category on **Settings › Audio › Audio Outputs** opens the pe
 | Force Send Album Art <sup>non-persistent</sup> | `cc_force_aa` | Switch | Not declared | — | — |
 | Show Meta Information <sup>non-persistent</sup> | `cc_show_meta` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 - **Force Send Album Art:** “Send album art to Chromecast device even if it reports it has no display”. Audio-only Cast devices often report no display. Enable it when the receiver is in fact a screen (or forwards artwork to one) but shows no cover.
@@ -62,7 +62,7 @@ The Audio Focus screen carries an explicit warning: “Chromecast output may ign
 | Ignore Audio Focus <sup>non-persistent</sup> | `no_af` | Switch | Not declared | — | — |
 | No Duck <sup>non-persistent</sup> | `no_duck` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 **GENERAL PRINCIPLE:** while casting, sound comes from the receiver, not the phone. Pausing or ducking the cast stream for a phone notification is often undesirable, and some receivers handle focus changes poorly. **Ignore Audio Focus** keeps the cast stream playing through calls and notification sounds. **No Duck** pauses briefly instead of lowering the volume ([Chapter 16 — Calls, Notifications and Interruptions](16%20Calls,%20Notifications%20and%20Interruptions.md)).
@@ -81,7 +81,7 @@ The Audio Focus screen carries an explicit warning: “Chromecast output may ign
 | Supported formats and maximum rates per receiver | receiver-dependent; not declared |
 | Multi-room or group casting | not declared |
 
-All of these are **RUNTIME VERIFICATION REQUIRED**. This chapter documents every Chromecast declaration in build 1031 and lists the gaps explicitly rather than filling them.
+All of these are **RUNTIME VERIFICATION REQUIRED**. This chapter documents every Chromecast declaration in build 1038 and lists the gaps explicitly rather than filling them.
 
 ## Evidence and limitations
 

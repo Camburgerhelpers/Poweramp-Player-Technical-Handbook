@@ -3,9 +3,9 @@ title: "DSD Playback and Remastering"
 chapter: 10
 part: "2 — Sound and Audio Processing"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -18,7 +18,7 @@ settings_screens:
 
 # 10. DSD Playback and Remastering
 
-DSD (Direct Stream Digital) is the 1-bit, very-high-rate format of SACD. It is distributed in `.dsf` and `.dff` files. Poweramp build 1031 can send DSD tracks to compatible DACs as DSD, and can also convert ordinary PCM tracks *to* DSD (“DSD Remastering”). This chapter separates the two, and covers the transport options (DoP and native) and the USB warm-up settings that help DACs switch between PCM and DSD.
+DSD (Direct Stream Digital) is the 1-bit, very-high-rate format of SACD. It is distributed in `.dsf` and `.dff` files. Poweramp build 1038 can send DSD tracks to compatible DACs as DSD, and can also convert ordinary PCM tracks *to* DSD (“DSD Remastering”). This chapter separates the two, and covers the transport options (DoP and native) and the USB warm-up settings that help DACs switch between PCM and DSD.
 
 ## Playing DSD files as DSD
 
@@ -31,7 +31,7 @@ Two per-output switches control how the DSD stream travels:
 | Allow DSD DOP <sup>non-persistent</sup> | `allow_dsd_dop` | Switch | Not declared | — | — |
 | Prefer DSD Raw <sup>non-persistent</sup> | `prefer_dsd_raw` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 **GENERAL PRINCIPLE:**
@@ -45,6 +45,8 @@ Two per-output switches control how the DSD stream travels:
 > **DoP and volume**
 > Never route DoP through anything that changes level. Use Perfect Bit Perfect, keep system effects off, and lower the DAC's volume before the first test.
 
+**RESEARCH SUPPORTED** (the in-app changelog’s group starting at build 1033): The developer reports DSD64/128 DoP support for certain LG devices using Android 15 or later custom ROMs. Behaviour still depends on the ROM and DAC.
+
 ## DSD Remastering: PCM to DSD
 
 | Setting | Key | Type | Declared default | Values / range | Depends on |
@@ -54,7 +56,7 @@ Two per-output switches control how the DSD stream travels:
 | Target DSD Sample Rate <sup>non-persistent</sup> | `dsd_remaster_sample_rate` | List | Not declared | Options populated at runtime | — |
 | Allow 48 kHz-based DSD <sup>non-persistent</sup> | `dsd_remaster_allow_48k` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 - The global switch and the per-output list are both described as “Remasters PCM to DSD”. The per-output list offers Auto, Enable and Disable (0, 1, −1). The global switch declares no default.
@@ -68,6 +70,8 @@ So with remastering active, the output rate is the DSD target and the PCM rate s
 
 **GENERAL PRINCIPLE: 48 kHz-based DSD.** DSD rates are normally multiples of 44.1 kHz (DSD64 = 2.8224 MHz). Variants based on 48 kHz (3.072 MHz) exist, and some DACs accept them. With the 48 kHz-based option, 48 kHz-family PCM can be modulated without a rate-family conversion.
 
+**APK VERIFIED:** **DSD Remaster Gain** (`dsd_remaster_gain_mb`) is a per-output knob with a declared range of −6.0 dB to 0.0 dB after applying the XML scale. The declaration supplies no step or default and sets `android:persistent="false"`. **RUNTIME VERIFICATION REQUIRED:** the actual knob display, effective attenuation, clipping, and whether the output profile retains the value.
+
 ## USB DAC switching aids
 
 | Setting | Key | Type | Declared default | Values / range | Depends on |
@@ -76,7 +80,7 @@ So with remastering active, the output rate is the DSD target and the PCM rate s
 | USB DAC Warmup on Startup <sup>non-persistent</sup> | `warmup` | Switch | Not declared | — | — |
 | Reconfiguration Delay <sup>non-persistent</sup> | `reconfig_delay_ms` | Slider | Not declared | 0 ms to 500 ms, step not declared (minimum position labelled “Default delay”; labels “Default” … “500”) | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 DACs that click, mute or distort when they switch between PCM and DSD, or when they first lock, are the target of these options ([Chapter 13 — USB DAC Setup and Compatibility](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)). Each warm-up or delay lengthens track changes.

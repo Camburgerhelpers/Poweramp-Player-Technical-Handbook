@@ -3,9 +3,9 @@ title: "Headset and Bluetooth Settings"
 screen_id: "headset"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -65,7 +65,7 @@ Wired headset, Bluetooth and USB DAC connection behaviour, remote-button handlin
 
 ## Entry details
 
-**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1038. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
 
 ### 1. Resume On Wired Headset
 
@@ -253,6 +253,8 @@ Wired headset, Bluetooth and USB DAC connection behaviour, remote-button handlin
 - **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
 
 ## Screen-level evidence notes
+
+- **RESEARCH SUPPORTED:** The DAP-specific wired label in the resources does not establish which headset connection label is selected. The AVRCP genre note is developer-reported.
 
 - No entry on this screen declares a default; the initial state of every connection and button option must be observed at runtime.
 - `headset_controls` and `avrcp_controls` declare three option labels but no stored values or selection mode; whether they act as a single choice or as independent toggles is not established.

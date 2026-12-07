@@ -2,9 +2,9 @@
 title: "Master Table of Contents"
 document: "Contents"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -14,11 +14,11 @@ affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp develo
 
 # Master Table of Contents
 
-**Poweramp Player Technical Handbook · v0.1.0-alpha.1 · documentation baseline APK build 1031 · unofficial community alpha**
+**Poweramp Player Technical Handbook · v0.1.0-alpha.2 draft · documentation baseline APK build 1038 · unofficial community alpha**
 
 > [!WARNING]
 > **Unofficial community alpha.**
-> Not affiliated with or endorsed by the Poweramp developer. Documents build 1031 only. Runtime verification is incomplete; see the [Runtime Verification Register](../RUNTIME-VERIFICATION-REGISTER.md).
+> Not affiliated with or endorsed by the Poweramp developer. Documents build 1038 only. Runtime verification is incomplete; see the [Runtime Verification Register](../RUNTIME-VERIFICATION-REGISTER.md).
 
 ## Front matter
 
@@ -92,10 +92,11 @@ affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp develo
 
 - [Settings Reference Index](../Appendices/Settings%20Reference/Index.md): 42 screen reference pages, listed by screen with location and chapters.
 - [Glossary](../Appendices/Glossary.md)
-- [Preference Key Index](../Appendices/Preference%20Key%20Index.md): all 452 keys, A–Z.
+- [Preference Key Index](../Appendices/Preference%20Key%20Index.md): all 472 keys, A–Z.
 
 ## Release documents
 
+- [Release Notes — v0.1.0-alpha.2 (draft)](../RELEASE-NOTES-v0.1.0-alpha.2.md): changes, limits and open questions.
 - [Release Notes — v0.1.0-alpha.1](../RELEASE-NOTES-v0.1.0-alpha.1.md): known limitations, verification status, how to report errors.
 
 ## Verification and change records

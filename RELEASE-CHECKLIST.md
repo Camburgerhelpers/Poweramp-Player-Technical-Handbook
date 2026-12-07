@@ -1,6 +1,6 @@
 # Publication release gate (internal)
 
-Keep the repository **private** until every release blocker is explicitly resolved. This is a working checklist, not a claim that checks have passed.
+The repository is public. Complete this checklist before publishing a new release.
 
 ## Source preservation
 - [ ] Original source directory and file hashes remain unchanged.
@@ -30,6 +30,6 @@ Keep the repository **private** until every release blocker is explicitly resolv
 
 ## Publish decision
 - [ ] Approved final alpha candidate.
-- [ ] Change repository visibility from private to public (requires explicit authorization).
+- [ ] Confirm owner approval for publication of this version.
 - [ ] Publish matching GitHub release/tag and changelog (requires explicit authorization).
 - [ ] Share link with interested community members.

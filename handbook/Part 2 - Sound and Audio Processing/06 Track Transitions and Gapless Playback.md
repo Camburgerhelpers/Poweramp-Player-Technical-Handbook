@@ -3,9 +3,9 @@ title: "Track Transitions and Gapless Playback"
 chapter: 6
 part: "2 — Sound and Audio Processing"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -34,7 +34,7 @@ Track transitions are where a player's design shows: a live album should flow wi
 | Auto-advance Fading | `crossfade_auto_advance` | List | `0` → No fading† | No fading; Non-gapless/cue; All songs; Shuffled songs (positional†) | — |
 | Crossfade Length | `crossfade_length_ms` | Slider | 5000 ms (`5000`) | 100 ms to 15000 ms, step 50 ms | — |
 
-*Source: APK build 1031 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 *Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
@@ -53,7 +53,7 @@ Track transitions are where a player's design shows: a live album should flow wi
 | Manual Track Change Fading | `fade_manual_advance` | List | `1` → Short crossfade† | No fading; Short crossfade; Crossfade (positional†) | — |
 | Short Manual Crossfade Length | `fade_short_xfade_ms` | Slider | 400 ms (`400`) | 10 ms to 1000 ms, step 10 ms | — |
 
-*Source: APK build 1031 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 *Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
@@ -69,7 +69,7 @@ The declared default `1` corresponds to **Short crossfade** under the inferred �
 | Fade on Seek | `fade_seek` | Switch | On | — | — |
 | Seek Fade Length | `fade_seek_ms` | Slider | 100 ms (`100`) | 10 ms to 500 ms, step not declared | — |
 
-*Source: APK build 1031 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).*
 
 
 Both fades are on by default: 400 ms for play/pause/stop and 100 ms for seeks. Neither length declares a step. Turn the seek fade off only if you need instant, click-accurate seeking, for example when checking edit points.
@@ -81,7 +81,7 @@ Both fades are on by default: 400 ms for play/pause/stop and 100 ms for seeks. N
 | Preload Gapless Tracks | `gapless_preload_ms` | Slider | 0 ms (`0`) | 0 ms to 5000 ms, step 100 ms (labels “None” … “Normal” … “More”) | — |
 | Silence Between Tracks | `track_end_silence_ms` | Slider | 0 ms (`0`) | 0 ms to 5000 ms, step 100 ms | — |
 
-*Source: APK build 1031 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).*
 
 
 - **Preload Gapless Tracks:** “Increase (to Normal or more) for slow storages to improve gapless” “%d ms”. The slider is labelled None … Normal … More. The numeric position of “Normal” is not declared. Start at 0 and raise it in steps only if you hear gaps when tracks come from slow storage (SD cards, USB OTG, network-mounted folders).
@@ -111,7 +111,7 @@ For gapless playback, also keep the output at a **fixed sample rate**, or make s
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** all keys, ranges, steps, defaults and quoted notes; option labels (resolved resources).
 - **RESEARCH SUPPORTED:** the interpretation of “Non-gapless/cue”.
 - **RUNTIME VERIFICATION REQUIRED:** fade curves, gapless detection, which drivers override manual fading, the “Normal” preload value, and CUE handling.

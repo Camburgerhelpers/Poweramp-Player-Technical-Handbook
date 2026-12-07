@@ -3,9 +3,9 @@ title: "Player Screen"
 screen_id: "ui_player"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -56,17 +56,17 @@ Player Screen behaviour: animations, button layout editing, Chromecast button pl
 | # | Setting | Key | Type | Declared default | Values / range | Depends on |
 |---:|---|---|---|---|---|---|
 | 7 | Chromecast Button | `cc_button` | List | Player Screen (`1`) | Disabled = `0`; Player Screen = `1`; Player Screen Button = `4`; Main Menu = `2`; Player Screen and Main Menu = `3` | — |
-| 8 | Rating Type | `rating_type` | List | `1` → Like/unlike thumbs† | Disabled; Like/unlike thumbs; 5 stars; 5 stars (menu/lists only) (positional†) | — |
+| 8 | Rating Type | `rating_type` | List | `1` → Like/dislike thumbs† | Disabled; Like/dislike thumbs; 5 stars; 5 stars (menu/lists only) (positional†) | — |
 | 9 | (untitled `hint_5stars`) | `hint_5stars` | Information | — | — | — |
 | 10 | Menu Button | `hide_menu` | List | Not declared | Disabled = `1`; Enabled = `0` | — |
-| 11 | Menu Button Long Press <sup>Feature Pack</sup> | `menu_button_long_press` | List | Not declared | Disabled; Delete; Add to Playlist; Info/Tags; Album Art; Artist; Album; Folder; Genre; Share; Like; Unlike (positional†) | Menu Button (`hide_menu`) |
+| 11 | Menu Button Long Press <sup>Feature Pack</sup> | `menu_button_long_press` | List | Not declared | Disabled; Delete; Add to Playlist; Info/Tags; Album Art; Artist; Album; Folder; Genre; Share; Like; Dislike (positional†) | Menu Button (`hide_menu`) |
 | 12 | Lyrics Button | `main_lyrics_button` | List | Not declared | Disabled = `0`; When local lyrics available = `1`; Always = `2` | — |
 
 *† Stored value inferred from option position; the XML declares no explicit value list.*
 
 ## Entry details
 
-**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1038. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
 
 ### 1. Album Art Animation
 
@@ -147,10 +147,10 @@ Player Screen behaviour: animations, button layout editing, Chromecast button pl
 - **Key:** `rating_type`
 - **Control:** List (`TagListPreference`)
 - **Category:** Other Buttons
-- **Declared default:** `1` → Like/unlike thumbs†
+- **Declared default:** `1` → Like/dislike thumbs†
 - **Options:**
   - Disabled
-  - Like/unlike thumbs
+  - Like/dislike thumbs
   - 5 stars
   - 5 stars (menu/lists only)
 - **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
@@ -196,7 +196,7 @@ Player Screen behaviour: animations, button layout editing, Chromecast button pl
   - Genre
   - Share
   - Like
-  - Unlike
+  - Dislike
 - **Depends on:** Menu Button (`hide_menu`)
 - **Markers:** Feature Pack
 - **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
@@ -298,6 +298,8 @@ Player Screen behaviour: animations, button layout editing, Chromecast button pl
 - **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
 
 ## Screen-level evidence notes
+
+- **RESEARCH SUPPORTED:** The developer lists a Share item in the track menu separately from the Menu Button Long Press choice on this screen.
 
 - Six entries are Feature Pack–marked.
 - `long_skip_rewind` and its summary refer to a “Pro Buttons” skin option at `settings/ui_theme#more_buttons`; per-skin options are not part of the inventoried XML.

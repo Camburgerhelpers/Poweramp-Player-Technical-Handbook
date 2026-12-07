@@ -50,7 +50,7 @@ For runtime evidence, explain what you changed and what result you observed. If 
 
 The handbook uses four labels (defined in [About This Edition](handbook/00%20Front%20Matter/02%20About%20This%20Edition.md)):
 
-- **APK VERIFIED:** matches the settings resources extracted from a specific build (1031 for this alpha). Not necessarily runtime-verified.
+- **APK VERIFIED:** matches the settings resources extracted from a specific build (1038 bundle-play-mod1 for Alpha.2). Not necessarily runtime-verified.
 - **RESEARCH SUPPORTED:** a reasoned interpretation that goes beyond the literal declaration, for example the meaning of a key name. Values marked **†** are inferred from option order and are unverified.
 - **GENERAL PRINCIPLE:** audio or Android behavior that is not guaranteed to be Poweramp-specific.
 - **RUNTIME VERIFICATION REQUIRED:** dependent on device, Android version, output, or actual tests.

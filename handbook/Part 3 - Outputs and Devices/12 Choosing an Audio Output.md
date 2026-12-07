@@ -3,9 +3,9 @@ title: "Choosing an Audio Output"
 chapter: 12
 part: "3 — Outputs and Devices"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -53,18 +53,22 @@ The same 57-entry definition (`audio_output_device_opts`) serves every category.
 | Behaviour overrides | No Equ/Tone, No Duck, Ignore Audio Focus | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 16](16%20Calls,%20Notifications%20and%20Interruptions.md) |
 | Timing and stability | Buffer Size, Reconfiguration Delay, Visualization/Lyrics Delay, Play silence in background | here, [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
 
+Build 1038’s per-output screen adds DSD Remaster Gain, Restore Hardware Volume On Release, and a separate experimental Allow DVC via Shizuku control with companion rows. See Chapters 03, 10 and 13 for their declared flags and verification limits.
+
 ## Output driver
 
 | Setting | Key | Type | Declared default | Values / range | Depends on |
 |---|---|---|---|---|---|
 | Output Driver <sup>non-persistent</sup> | `output_api` | List | Not declared | Options populated at runtime | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 The driver list is filled in at runtime. **GENERAL PRINCIPLE:** Android offers several output paths: the classic mixer-based path, a low-latency path, high-resolution direct outputs on some devices, and direct USB access where an app implements its own USB audio driver. The driver determines which rates, formats and volume modes are possible, and whether Android's mixer and effects touch the signal at all. Driver names, and the drivers available on a given device, are runtime data and are not listed here.
 
 The status rows on this screen (`top_output_info`, `top_output_info2`, `output_info`, `output_hint`, `bg_warn`, `sr_and_format_warnings`) display information generated at runtime. Read them before you change anything. They are where Poweramp explains, for that device, why an option is unavailable or forced.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The developer uses the name **USB Exclusive**. Check the list the device offers and confirm the selected route in Audio Info. The name alone does not establish direct access or bit-exact output.
 
 ## Buffering and timing
 
@@ -74,12 +78,14 @@ The status rows on this screen (`top_output_info`, `top_output_info2`, `output_i
 | Reconfiguration Delay <sup>non-persistent</sup> | `reconfig_delay_ms` | Slider | Not declared | 0 ms to 500 ms, step not declared (minimum position labelled “Default delay”; labels “Default” … “500”) | — |
 | Visualization/Lyrics Delay <sup>non-persistent</sup> | `vis_latency_ms` | Slider | 0 ms (`0`) | 0 ms to 2500 ms, step not declared | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 - **Buffer Size:** “Tweak if audio skips”. **GENERAL PRINCIPLE:** larger buffers tolerate CPU and scheduling hiccups better, at the cost of more latency (controls respond later, visualization lags). Enlarge it in steps only if you have dropouts.
 - **Reconfiguration Delay:** a selectable pause allows slow devices to reconfigure but makes track transitions longer “%d ms”.
 - **Visualization/Lyrics Delay:** “Extra delay to apply to visualization/lyrics for a better sync: %d ms”. It is set per output because each path has its own latency. Bluetooth typically needs the most ([Chapter 14 — Bluetooth Audio](14%20Bluetooth%20Audio.md)).
+
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The developer describes dynamic reconfiguration when routing or codecs change. The delay setting documents a timing control. It does not establish what the engine does across a route switch.
 
 ## Output Advanced Tweaks
 
@@ -92,7 +98,7 @@ Reached from Audio Outputs › Advanced Tweaks (screen `audio_outputs_tweaks`).
 | Emulate Media Stream (for Hi-Res output) | `use_stream3_player` | Switch | Off | — | — |
 | Audio Outputs Detection Log | `audio_platform_log` | Link | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md).*
+*Source: APK build 1038 settings XML — reference: [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md).*
 
 
 - **Show Poweramp for USB DACs:** the app can open on USB DAC connection and remember the device to reduce later connection prompts.
@@ -106,6 +112,8 @@ The “for Hi-Res output” tag on two tweaks suggests that high-resolution driv
 
 - **Speaker.** **GENERAL PRINCIPLE:** phone loudspeakers usually pass through manufacturer processing (protection limiting, equalization) that sits outside Poweramp. Keep speaker settings separate from headphone settings. Per-output **No Equ/Tone** stops a headphone EQ curve from being applied to the speaker.
 - **Wired headphones.** The built-in jack, where one exists, generally runs through Android's audio HAL. Output formats above 48 kHz/16-bit depend on the device ([Chapter 07 — Sample Rates and Resampling](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 08 — Bit Depth, Sample Format and Dither](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)).
+
+**APK VERIFIED:** The DAP-specific wired label that includes 3.5/4.4 mm appears in the resources of both builds 1031 and 1038. Which wired label the app selects depends on the route and profile and remains a device question. The existing wired reference names still apply to their declared rows.
 
 ## Per-output Restore Defaults
 

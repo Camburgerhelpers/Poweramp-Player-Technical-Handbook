@@ -1,6 +1,6 @@
 # Poweramp Player Technical Handbook
 
-**Version:** `v0.1.0-alpha.1` · **Documentation baseline:** Poweramp Player APK build 1031 · **Status:** Unofficial community alpha — technical verification ongoing
+**Version:** `v0.1.0-alpha.2` · **Documentation baseline:** Poweramp Player APK build 1038 · **Status:** Unofficial community alpha — technical verification ongoing
 
 > [!WARNING]
 > **Unofficial and unverified.**
@@ -8,15 +8,15 @@
 
 ## What this is
 
-A technical reference to the settings of **Poweramp Player build 1031** for Android. It explains what each declared setting does, when it matters and how settings interact. It covers audio processing (volume and DVC, equalizer, ReplayGain, transitions, resampling, dither, 64-bit processing, DSD, bit-perfect output), outputs (wired, speaker, USB DAC, Bluetooth, Chromecast), the music library, the interface, Android integration, and maintenance.
+A technical reference to the settings of **Poweramp Player build 1038** for Android. It explains what each declared setting does, when it matters and how settings interact. It covers audio processing (volume and DVC, equalizer, ReplayGain, transitions, resampling, dither, 64-bit processing, DSD, bit-perfect output), outputs (wired, speaker, USB DAC, Bluetooth, Chromecast), the music library, the interface, Android integration, and maintenance.
 
 - **38 chapters** in 7 parts, plus front matter.
-- **42 settings-reference pages** (one per declared settings screen) plus an index, a **Preference Key Index** (452 keys) and a **Glossary**.
+- **42 settings-reference pages** (one per declared settings screen) plus an index, a **Preference Key Index** (472 keys, 520 declarations) and a **Glossary**.
 
 ## Read this before you use it
 
-- **Build-specific.** It documents build 1031. Newer Poweramp builds exist and may differ in names, defaults, options or behaviour. A build-1031 statement is not automatically wrong for a newer build, but it is not verified for one either.
-- **Settings evidence, not runtime proof.** Most content is derived from the settings resources extracted from the build 1031 APK. A declared setting, default or description does not prove how the app behaves on a particular device, Android version or output.
+- **Build-specific.** The evidence comes from `build-1038-bundle-play-mod1` (versionCode `1038009`). Universal-build parity is unverified. Newer Poweramp builds exist and may differ in names, defaults, options or behaviour. A build-1038 statement is not automatically wrong for a newer build, but it is not verified for one either.
+- **Settings evidence, not runtime proof.** The original build 1031 extraction was compared to the decoded resources for the sampled 1038 build. A declared setting, default or description does not prove how the app behaves on a particular device, Android version or output.
 - **Runtime testing is incomplete.** No measurements or listening tests were performed. Open questions are listed in the [Runtime Verification Register](RUNTIME-VERIFICATION-REGISTER.md).
 - **Some defaults are inferred.** Values marked † are inferred from option order and are unverified ([About This Edition](00%20Front%20Matter/02%20About%20This%20Edition.md)).
 - **Poweramp Equalizer is out of scope.** The separate Poweramp Equalizer app is outside this handbook's primary scope. Controls on Player's main Equalizer screen that are not in the settings XML (such as band gains, preamp, limiter, balance and reverb parameters) are not documented.
@@ -51,14 +51,14 @@ The files are plain Markdown with relative links. They render in GitHub-style vi
 
 | Label | Meaning |
 |---|---|
-| **APK VERIFIED** | Matches the settings resources extracted from build 1031 during research. Those resources are **not** distributed here, and a declaration does not prove runtime behaviour. |
+| **APK VERIFIED** | Matches the settings resources inspected for the sampled build 1038. Those resources are **not** distributed here, and a declaration does not prove runtime behaviour. |
 | **RESEARCH SUPPORTED** | An interpretation that goes beyond the literal declaration (for example the meaning of a key name, or a value inferred from option order, marked †). Not verified. |
 | **GENERAL PRINCIPLE** | Background audio or Android knowledge. It describes how such things generally work, not verified Poweramp behaviour. |
 | **RUNTIME VERIFICATION REQUIRED** | Depends on the device, Android version, hardware or configuration, or is simply not established. |
 
 ## Known limitations
 
-See [Release Notes — v0.1.0-alpha.1](RELEASE-NOTES-v0.1.0-alpha.1.md) for the full list. In short: the extracted evidence and research files are not included; runtime behaviour is largely unverified; † defaults are inferences; the main Equalizer screen, the casting pipeline, stream protocols, export scope and Feature Pack enforcement are outside the evidence; and the treatment of quoted application text is still under review.
+See [Release Notes — v0.1.0-alpha.2](RELEASE-NOTES-v0.1.0-alpha.2.md) for this edition’s limitations. Runtime questions and unresolved third-party excerpts remain tracked.
 
 ## Reporting mistakes
 
@@ -68,7 +68,7 @@ Corrections are welcome, especially device test results for items in the [Runtim
 2. the Poweramp version/build, device model and Android version;
 3. what you observed (Audio Info contents or screenshots help) and how you tested it.
 
-Report them through the project's GitHub issue tracker: [https://github.com/Camburgerhelpers/Poweramp-Player-Technical-Handbook/issues](https://github.com/Camburgerhelpers/Poweramp-Player-Technical-Handbook/issues). Two issue templates are provided: **Documentation correction** and **Runtime observation**. The repository is currently private, so the tracker is reachable only by invited collaborators until the repository is made public. Please remove personal data, licence details and private paths before posting, and do not upload APK files. Please do not contact the Poweramp developer about errors in this handbook: it is not their publication.
+Report them through the project's GitHub issue tracker: [https://github.com/Camburgerhelpers/Poweramp-Player-Technical-Handbook/issues](https://github.com/Camburgerhelpers/Poweramp-Player-Technical-Handbook/issues). Two issue templates are provided: **Documentation correction** and **Runtime observation**. The public tracker accepts documentation corrections and runtime observations. Please remove personal data, licence details and private paths before posting, and do not upload APK files. Please do not contact the Poweramp developer about errors in this handbook: it is not their publication.
 
 ## Third-party text and licence
 
@@ -87,7 +87,8 @@ Part 6 - Android Integration/         chapters 30–34
 Part 7 - Maintenance and Support/     chapters 35–38
 Appendices/Settings Reference/        Index + 42 screen reference pages + Coverage Manifest.json
 Appendices/                           Glossary, Preference Key Index
-RELEASE-NOTES-v0.1.0-alpha.1.md       current release notes
+RELEASE-NOTES-v0.1.0-alpha.2.md       alpha.2 release notes
+RELEASE-NOTES-v0.1.0-alpha.1.md       historical release notes
 RUNTIME-VERIFICATION-REGISTER.md      open runtime questions
 EDITORIAL-CHANGELOG.md                change history
 PUBLICATION-MANIFEST.json             file list with sizes and SHA-256
@@ -95,6 +96,7 @@ PUBLICATION-MANIFEST.json             file list with sizes and SHA-256
 
 ## Release documents
 
+- [Release Notes — v0.1.0-alpha.2](RELEASE-NOTES-v0.1.0-alpha.2.md)
 - [Release Notes — v0.1.0-alpha.1](RELEASE-NOTES-v0.1.0-alpha.1.md)
 - [Runtime Verification Register](RUNTIME-VERIFICATION-REGISTER.md) (still maintained) · [Editorial Changelog](EDITORIAL-CHANGELOG.md) · [Manifest](PUBLICATION-MANIFEST.json)
 - The 1.0.x technical validation and publication QA reports are kept in the project's internal records and are not part of this preview.

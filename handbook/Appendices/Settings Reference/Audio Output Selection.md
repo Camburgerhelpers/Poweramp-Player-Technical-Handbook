@@ -3,9 +3,9 @@ title: "Audio Output Selection"
 screen_id: "audio_outputs2"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -117,6 +117,8 @@ The output category list (Wired Headset/AUX, Speaker, Bluetooth, USB DAC, Chrome
 - **Source:** `xml-v22/audio_outputs2.xml`, `xml/audio_outputs2.xml`
 
 ## Screen-level evidence notes
+
+- **RESEARCH SUPPORTED:** The decoded resources include the DAP-specific wired label in both builds 1031 and 1038. The name selected at runtime depends on the output profile.
 
 - The six output buttons are `ButtonPref` entries; each opens the per-output options screen for that category. The parameterization is runtime behaviour.
 

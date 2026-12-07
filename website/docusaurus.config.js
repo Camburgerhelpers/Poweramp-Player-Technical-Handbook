@@ -48,7 +48,7 @@ function computeSlug(filePath) {
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Poweramp Player Technical Handbook',
-  tagline: 'A technical reference for Poweramp Player build 1031',
+  tagline: 'A technical reference for Poweramp Player build 1038',
   favicon: 'img/favicon.ico',
 
   url: `https://${organizationName.toLowerCase()}.github.io`,
@@ -92,7 +92,7 @@ const config = {
 
   themes: [
     [
-      require.resolve('@easyops-cn/docusaurus-search-local'),
+      '@easyops-cn/docusaurus-search-local',
       /** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
       ({
         hashed: true,
@@ -136,7 +136,7 @@ const config = {
       },
       announcementBar: {
         id: 'alpha_notice',
-        content: 'Unofficial community alpha. Not affiliated with Poweramp. Documents build 1031.',
+        content: 'Unofficial community alpha. Not affiliated with Poweramp. Documents build 1038.',
         isCloseable: false,
       },
       navbar: {
@@ -166,7 +166,7 @@ const config = {
       },
       footer: {
         style: 'dark',
-        copyright: `Poweramp Player Technical Handbook · Unofficial community documentation for build 1031.`,
+        copyright: `Poweramp Player Technical Handbook · Unofficial community documentation for build 1038.`,
       },
     }),
 };

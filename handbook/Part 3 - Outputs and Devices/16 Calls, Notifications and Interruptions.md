@@ -3,9 +3,9 @@ title: "Calls, Notifications and Interruptions"
 chapter: 16
 part: "3 — Outputs and Devices"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -42,7 +42,7 @@ Poweramp's settings map onto these forms.
 | Resume On Focus Gain | `resume_on_focus` | Switch | On | — | Short Audio Focus Change / Calls (`af_short`) |
 | Duck Volume | `af_short_duck` | Switch | On | — | Short Audio Focus Change / Calls (`af_short`) |
 
-*Source: APK build 1031 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
+*Source: APK build 1038 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
 
 
 - **Short Audio Focus Change / Calls:** “Temporarily pause on short audio focus change (calls/notifications/navigation/etc.)”.
@@ -55,7 +55,7 @@ Poweramp's settings map onto these forms.
 |---|---|---|---|---|---|
 | Permanent Audio Focus Change | `af_permanent` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
+*Source: APK build 1038 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
 
 
 “Pause on permanent audio focus change (other player/game/etc.)”. If you turn this off, Poweramp does not pause itself when another player starts, so both may be heard. **GENERAL PRINCIPLE:** newer Android versions (Android 12 and later) can themselves fade out a media app that loses audio focus, so the actual result depends on the Android version and the other app (**RUNTIME VERIFICATION REQUIRED**). Turn it off only deliberately.
@@ -67,7 +67,7 @@ Poweramp's settings map onto these forms.
 | Pause In Call | `pause_in_call` | Switch | On | — | — |
 | Resume After Call | `resume_after_call` | Switch | On | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
+*Source: APK build 1038 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
 
 
 - **Pause In Call:** “Pause when phone call happens. Poweramp always pauses for call via Bluetooth” “Some firmwares may not support this option”.
@@ -82,7 +82,7 @@ These are set on the options screen of an individual output ([Chapter 12 — Cho
 | No Duck <sup>non-persistent</sup> | `no_duck` | Switch | Not declared | — | — |
 | Ignore Audio Focus <sup>non-persistent</sup> | `no_af` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 - **No Duck:** this output-specific option pauses briefly rather than ducking when notification volume changes cause trouble.
@@ -97,7 +97,7 @@ The Audio Focus screen also warns about Chromecast: “Chromecast output may ign
 | Force Audio On Audio Focus Change | `force_audio_on_focus` | Switch | Not declared | — | — |
 | Force Speaker Off (for Hi-Res Output) | `force_no_speaker` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md), [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md).*
+*Source: APK build 1038 settings XML — reference: [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md), [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md).*
 
 
 - **Force Audio On Audio Focus Change** (Audio › Advanced Tweaks): “Enable this if audio stops after notifications”.
@@ -113,12 +113,12 @@ Both are compatibility workarounds for specific firmware problems. Enable them o
 | Resume On Reopen | `resume_on_resume` | Switch | On | — | Resume On Start (`resume_on_start`) |
 | Wait For Storage | `resume_on_mount` | Switch | Off | — | Resume On Start (`resume_on_start`) |
 
-*Source: APK build 1031 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
+*Source: APK build 1038 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
 
 
 - **Resume On Start:** “Resume playing when Poweramp is started”.
 - **Resume On Reopen:** “Also resume when Poweramp is already running and reopened from the launcher”.
-- **Wait For Storage:** “Wait for a storage (up to 30s.) to mount before resuming on start”. Useful when music lives on an SD card or USB storage that mounts late after boot.
+- **Wait For Storage:** The build 1038 setting description gives a wait of up to 45 seconds for late-mounting storage when resuming after startup. The actual timeout and late-mount behaviour require device verification.
 
 Connection-triggered resume (headset, Bluetooth) is in [Chapter 17 — Headphones and Hardware Buttons](17%20Headphones%20and%20Hardware%20Buttons.md).
 

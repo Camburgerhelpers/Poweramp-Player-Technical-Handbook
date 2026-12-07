@@ -3,9 +3,9 @@ title: "Network Streams"
 chapter: 23
 part: "4 — Library and Playback"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -19,7 +19,7 @@ settings_screens:
 
 # 23. Network Streams
 
-Besides local files, Poweramp can play network streams such as internet radio and other HTTP audio streams. Build 1031 declares a small group of stream settings: connection timeout, buffer size, the HTTP User-Agent, how stream titles are formed, and how artwork is chosen. Stream handling beyond these settings (how streams are added, which protocols and playlist formats are supported, metadata parsing) is not part of the extracted settings XML, so this chapter documents the declared controls and marks the rest as outside the evidence.
+Besides local files, Poweramp can play network streams such as internet radio and other HTTP audio streams. Build 1038 declares a small group of stream settings: connection timeout, buffer size, the HTTP User-Agent, how stream titles are formed, and how artwork is chosen. Stream handling beyond these settings (how streams are added, which protocols and playlist formats are supported, metadata parsing) is not part of the extracted settings XML, so this chapter documents the declared controls and marks the rest as outside the evidence.
 
 ## Connection and buffering
 
@@ -29,7 +29,7 @@ Besides local files, Poweramp can play network streams such as internet radio an
 | Network Stream Buffer | `stream_buffer_bytes` | Slider | 1.00 MB (`1048576`) | 0.50 MB to 4.00 MB, step 10 KiB (`10240` bytes) (labels “Small” … “More”) | — |
 | User Agent | `user_agent` | Text field | Not declared | Free text | — |
 
-*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
 
 
 - **Network Stream Timeout** is a slider with fixed positions: 1, 5, 10, 15, 30, 60, 120 and 300 seconds, or **Never**. The default is 30 s. **GENERAL PRINCIPLE:** this is how long Poweramp waits on a stalled connection before giving up. A longer timeout rides out brief network drops (for example on a train) at the cost of slower failure. “Never” effectively disables the timeout.
@@ -45,7 +45,7 @@ All three are on **Settings › Misc** under Tweaks.
 | Stream Name In Title | `stream_name_in_title` | Switch | Not declared | — | — |
 | Prefer Track Cover for Streams | `aa_per_stream_track` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md), [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md), [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).*
 
 
 - **Stream Name In Title:** the next stream may display both the stream name and current track title.

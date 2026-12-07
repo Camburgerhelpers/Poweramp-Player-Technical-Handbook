@@ -3,9 +3,9 @@ title: "Music Folders, Scanning and Tags"
 chapter: 18
 part: "4 — Library and Playback"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -30,7 +30,7 @@ Poweramp builds its library by scanning the folders you choose and reading each 
 | Auto-Find Music Folders | `auto_find_button` | Action | — | — | — |
 | File Access Legacy Mode | `file_access_legacy` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md).*
 
 
 - **Music Folders** opens the folder selection dialog. The dialog itself is not part of the settings XML.
@@ -53,7 +53,7 @@ Poweramp builds its library by scanning the folders you choose and reading each 
 | USB Disconnection/SD Card Mount | `scan_post_usb_mount` | Switch | On | — | Auto-scan (`auto_scan`) |
 | System Media Scanner/MTP | `scan_post_system` | Switch | On | — | Auto-scan (`auto_scan`) |
 
-*Source: APK build 1031 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md), [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md).*
+*Source: APK build 1038 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md), [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md).*
 
 
 - **Rescan** scans the library folders again. **RUNTIME VERIFICATION REQUIRED:** whether it re-reads unchanged files (for example after you change split symbols or Tag Encoding) or only new and modified ones.
@@ -69,6 +69,8 @@ Poweramp builds its library by scanning the folders you choose and reading each 
   - **USB Disconnection/SD Card Mount:** “Scan on USB disconnection and/or SD card mount”.
   - **System Media Scanner/MTP:** “Scan once Android System/MTP Media Scanner finishes”. Files copied over USB from a computer appear after Android's own scanner has finished.
 
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The developer lists WebM container support. Supported codec combinations, scanning and metadata handling need fixture tests.
+
 ## What gets skipped
 
 | Setting | Key | Type | Declared default | Values / range | Depends on |
@@ -76,7 +78,7 @@ Poweramp builds its library by scanning the folders you choose and reading each 
 | Ignore Short Tracks (Notifications, etc.) | `scan_min_track_duration` | List | 6 (`6`) | Don't ignore - include all = `0`; 2 = `2`; 6 = `6`; 10 = `10`; 15 = `15`; 30 = `30`; 45 = `45`; 60 = `60` | — |
 | Ignore Video Tracks | `skip_video` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md).*
 
 
 The six-second default keeps most short notification sounds out of the library. Many ringtones last 20–30 seconds and pass a six-second filter; a higher threshold catches them but may also hide short interludes. Set it to “Don't ignore” if you keep very short tracks, such as sound effects or interludes.
@@ -91,7 +93,7 @@ The six-second default keeps most short notification sounds out of the library. 
 | Symbols to Split Multiple Genres | `genres_split_chars` | Tag list | Not declared | Up to 25 entries | — |
 | Show Unsplit Combined Categories | `show_unsplit_cats` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md), [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+*Source: APK build 1038 settings XML — reference: [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md), [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
 
 
 When a tag holds several names (“Artist A; Artist B”), Poweramp can split it so each name gets its own entry in Artists, Composers or Genres. You supply the separator symbols: “One or multiple symbols like ; // $”. No separators are declared by default. **Unsplit Artists** protects names that contain a separator character. The declared defaults are `AC/DC` and `+/-`. Add names such as `Simon & Garfunkel` if you split on `&`. **Show Unsplit Combined Categories:** “Unsplit combined Artists, Album Artists, Composers are visible in the appropriate categories”.
@@ -106,7 +108,7 @@ After changing separators, run a **Rescan**. If entries still look stale, a **Fu
 | Always Use UTF-8 for .m3u | `m3u_utf8` | Switch | On | — | — |
 | Always Use UTF-8 | `lrc_utf8` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md), [Lyrics Settings](../Appendices/Settings%20Reference/Lyrics%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md), [Lyrics Settings](../Appendices/Settings%20Reference/Lyrics%20Settings.md).*
 
 
 **Tag Encoding:** “Encoding for non-Unicode tags and playlists”. The list offers the system default plus 17 legacy code pages: Big5, GB2312, GBK, ISO-8859-2, Windows-1250, ISO-8859-7, Windows-1253, ISO-8859-8, Windows-1255, Shift_JIS, ISO-2022-JP, EUC-JP, EUC-KR, Windows-1251, Windows-874 (TIS-620), Windows-1252 and ISO-8859-1. The list labels and their stored values are in the [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md) reference. **GENERAL PRINCIPLE:** this matters for text stored in a legacy, non-Unicode code page, typically ID3v1 tags, ID3v2 frames written in ISO-8859-1 by older taggers, and `.m3u` playlists. Some of these code pages are single-byte (ISO-8859-x, Windows-125x), others are multibyte (Big5, GBK, GB2312, Shift_JIS, EUC-JP, EUC-KR) or stateful (ISO-2022-JP). Text stored as Unicode (UTF-8 or UTF-16) is unaffected. Only one code page can be selected at a time. If titles show as garbled characters, choose the encoding the files were tagged in, then run a **Rescan**; use a **Full Rescan** only if that does not help, after reading the caution above.
@@ -121,7 +123,7 @@ After changing separators, run a **Rescan**. If entries still look stale, a **Fu
 | Parse CUE Files | `process_cues` | Switch | On | — | — |
 | Show CUE Disc Image Files | `show_cue_source` | Switch | Off | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md), [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+*Source: APK build 1038 settings XML — reference: [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md), [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
 
 
 **Parse CUE Files** (on by default): “Virtual folders are created for CUE files with multiple tracks”. **RUNTIME VERIFICATION REQUIRED:** exactly how the virtual tracks are presented. **Show CUE Disc Image Files** additionally lists the undivided image. **Silence Between Tracks** is not applied to CUE tracks ([Chapter 06 — Track Transitions and Gapless Playback](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)).
@@ -136,7 +138,7 @@ After changing separators, run a **Rescan**. If entries still look stale, a **Fu
 | Count As Played | `played_dur` | Slider | 50% (`50`) | 0% to 100%, step not declared | — |
 | Reset stats | `reset_stats` | Action | — | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md).*
 
 
 - **Store/Restore Per Track Progress** is on by default and “useful for podcasts, long sets”. It applies to tracks at least as long as the duration setting (default 45 minutes, range 0–60).

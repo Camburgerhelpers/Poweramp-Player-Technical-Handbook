@@ -3,9 +3,9 @@ title: "ReplayGain Settings"
 screen_id: "rg"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -91,6 +91,8 @@ ReplayGain mode, source (album or track), preamp, and the preamp for files witho
 - **Source:** `xml-v22/rg.xml`, `xml/rg.xml`
 
 ## Screen-level evidence notes
+
+- **RESEARCH SUPPORTED:** The applied-gain readout in Audio Info is developer-reported. The XML retains the −16 to +16 dB bounds for the ReplayGain preamps.
 
 - Mode and source lists declare labels but no stored values; the declared default `0` is mapped positionally (Don’t apply; Album).
 

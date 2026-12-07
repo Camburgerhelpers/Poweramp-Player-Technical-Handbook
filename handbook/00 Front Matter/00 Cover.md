@@ -2,10 +2,10 @@
 title: "Poweramp Player Technical Handbook"
 document: "Cover"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-version: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+version: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -13,30 +13,30 @@ affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp develo
 
 # Poweramp Player Technical Handbook
 
-## v0.1.0-alpha.1 · Documentation baseline: APK build 1031 · Unofficial community alpha
+## v0.1.0-alpha.2 · Documentation baseline: APK build 1038 · Unofficial community alpha
 
 > [!WARNING]
 > **Unofficial community alpha — technical verification ongoing.**
-> This handbook is independently created. It is not affiliated with, endorsed, reviewed or verified by the developer of Poweramp. It documents build 1031 only; newer builds may differ. Settings descriptions derived from the APK do not prove how the app behaves on a given device, and many behaviours have not yet been tested at runtime. Export your settings before you change anything, and lower the volume before you test audio changes.
+> This handbook is independently created. It is not affiliated with, endorsed, reviewed or verified by the developer of Poweramp. It documents build 1038 only; newer builds may differ. Settings descriptions derived from the APK do not prove how the app behaves on a given device, and many behaviours have not yet been tested at runtime. Export your settings before you change anything, and lower the volume before you test audio changes.
 
 A technical handbook for Poweramp Player covering audio processing, outputs and devices, the music library, the interface, Android integration, and maintenance. It is written for music enthusiasts, audio engineers, power users and Android enthusiasts.
 
 | Publication data | |
 |---|---|
 | Application | Poweramp Player (Android) |
-| Application build documented | **1031** |
-| Version | v0.1.0-alpha.1 |
+| Application build documented | **1038** (build-1038-bundle-play-mod1, versionCode 1038009) |
+| Version | v0.1.0-alpha.2 |
 | Status | Unofficial community alpha — technical verification ongoing |
 | Affiliation | None. Not affiliated with or endorsed by the Poweramp developer |
-| Content build date | 21 October 2026 (prepared for alpha release 4 November 2026) |
+| Content build date | 5 December 2026 (alpha.1 was built on 21 October and prepared for release on 4 November 2026) |
 | Previous internal versions | 1.0.0 and 1.0.1 publication candidates (not released) |
 | Structure | 7 parts · 38 chapters · 42 settings-reference pages plus index · glossary · key index |
-| Evidence basis | Settings resources extracted from the build 1031 APK: 500 screen/key declarations on 42 screens (452 distinct keys), with string resources resolved during the research phase |
+| Evidence basis | The build 1031 research recorded 42 screens, 500 declarations and 452 keys. The resource comparison for this edition documents 42 screens, 520 declarations and 472 keys. The evidence comes from `build-1038-bundle-play-mod1` (versionCode `1038009`). Universal-build parity is unverified. |
 | Runtime status | Static evidence. Behaviour that depends on the device, Android version or connected hardware is labelled **RUNTIME VERIFICATION REQUIRED** throughout |
 
 ## Scope
 
-**Covered.** Every settings screen declared in the Poweramp Player build 1031 resources that the research extracted, explained in chapters and listed exhaustively in the settings reference. This includes audio processing (volume and DVC, equalizer, ReplayGain, transitions, resampling, formats and dither, 64-bit processing, DSD, bit-perfect output), output devices (wired, speaker, USB DAC, Bluetooth, Chromecast), library and playback, interface and visuals, Android integration, purchases and support.
+**Covered.** Every settings screen declared in the Poweramp Player build 1038 resources that the research extracted, explained in chapters and listed exhaustively in the settings reference. This includes audio processing (volume and DVC, equalizer, ReplayGain, transitions, resampling, formats and dither, 64-bit processing, DSD, bit-perfect output), output devices (wired, speaker, USB DAC, Bluetooth, Chromecast), library and playback, interface and visuals, Android integration, purchases and support.
 
 **Not covered.** The separate **Poweramp Equalizer** app, except where Player refers to it. Screens and controls that live outside the settings XML, such as the main Equalizer screen and the Music Folders dialog. Measurements and listening tests. Prices and storefront terms. Behaviour of other Poweramp builds.
 

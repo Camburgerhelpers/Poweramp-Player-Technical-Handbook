@@ -3,9 +3,9 @@ title: "Sample Rates and Resampling"
 chapter: 7
 part: "2 — Sound and Audio Processing"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -19,7 +19,7 @@ settings_screens:
 
 # 07. Sample Rates and Resampling
 
-Digital audio arrives at fixed sample rates: 44.1 kHz for CD-derived material, 48 kHz for video and most streaming masters, and multiples of both for high-resolution files. An output also runs at one rate at a time. When the two differ, something has to resample. In Poweramp the questions are **where** that happens (in Poweramp, in Android, or not at all) and **how well**. Build 1031 has a global resampler configuration plus per-output rate controls.
+Digital audio arrives at fixed sample rates: 44.1 kHz for CD-derived material, 48 kHz for video and most streaming masters, and multiples of both for high-resolution files. An output also runs at one rate at a time. When the two differ, something has to resample. In Poweramp the questions are **where** that happens (in Poweramp, in Android, or not at all) and **how well**. Build 1038 has a global resampler configuration plus per-output rate controls.
 
 ## Resampler quality
 
@@ -28,7 +28,7 @@ Digital audio arrives at fixed sample rates: 44.1 kHz for CD-derived material, 4
 | Resampler Type | `resampler_type` | List | `0` → SW - high quality† | SW - high quality; SoX - very high quality (positional†) | — |
 | Resampler Cutoff Frequency Ratio | `resampler_cutoff` | Knob | 97.0% (`970`) | 80.0% to 99.0%, step not declared | — |
 
-*Source: APK build 1031 settings XML — reference: [Resampler Settings](../Appendices/Settings%20Reference/Resampler%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+*Source: APK build 1038 settings XML — reference: [Resampler Settings](../Appendices/Settings%20Reference/Resampler%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1038 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
 
 
 - **SW - high quality**
@@ -51,7 +51,7 @@ The per-output options screen ([Chapter 12 — Choosing an Audio Output](../Part
 | Allowed Sample Rates <sup>non-persistent</sup> | `allowed_srs` | Multi-select list | Not declared | Options populated at runtime (multi-select) | — |
 | Base-Rate Synchronous Scaling <sup>non-persistent</sup> | `prefer_base_rate` | Switch | Not declared | — | — |
 
-*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md), [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md), [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md).*
 
 
 - **Sample Rate** is “The sample rate Poweramp uses for the output”. Its choices are populated at runtime from what the driver and device support.
@@ -104,10 +104,12 @@ Follow Track changes the output rate when consecutive tracks differ. The APK war
 
 ## Evidence and limitations
 
-- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1038 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
 - **APK VERIFIED:** resampler labels, cutoff range and default, all quoted hints, the runtime nature of the rate lists, and the DSD override.
 - **GENERAL PRINCIPLE:** resampler engines, cutoff semantics, and rate-family behaviour of DACs.
 - **RUNTIME VERIFICATION REQUIRED:** the rates offered per driver and device, the exact Follow Track selection order, and whether the cutoff ratio is relative to the output or the input Nyquist frequency.
+
+**RESEARCH SUPPORTED** (the in-app changelog’s 1026–1032 group): The developer lists FFmpeg 8.1.1 and WebM support. The settings references do not establish available codecs or which WebM files scan or play.
 
 ## Related
 

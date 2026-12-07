@@ -3,13 +3,13 @@ title: "Background Appearance Settings"
 screen_id: "aa_bg"
 document: "Settings reference appendix"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
-declared_entries: 11
+declared_entries: 15
 ---
 
 [Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
@@ -23,9 +23,9 @@ Blurred album-art backgrounds and background gradients for the Player Screen, li
 | Screen ID | `aa_bg` |
 | In-app location | Settings › Background |
 | Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “Background” (`aa_bg`) |
-| Declared entries | 11 — action or navigation 1, adjustable 5, other 1, toggle 4 |
+| Declared entries | 15 — action or navigation 1, adjustable 9, other 1, toggle 4 |
 | Resource files | `xml-v22/aa_bg.xml`, `xml/aa_bg.xml` |
-| Explained in | [Chapter 27 — Album Art and Backgrounds](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 28 — Lyrics](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| Explained in | [Chapter 27 — Album Art and Backgrounds](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 28 — Lyrics](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 19 — Browsing the Library](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
 
 ## Settings at a glance
 
@@ -41,11 +41,15 @@ Blurred album-art backgrounds and background gradients for the Player Screen, li
 | 8 | Background Details | `aa_blur_scale` | Slider | `5` | 0 to 10, step not declared (labels “Solid Color” … “Detailed”) | Enable Blurred Backgrounds (`aa_blur_enabled`) |
 | 9 | Background Intensity | `aa_blur_intensity` | Slider | 100% (`100`) | 0% to 250%, step not declared | Enable Blurred Backgrounds (`aa_blur_enabled`) |
 | 10 | Background Saturation | `aa_blur_saturation` | Slider | 150% (`150`) | 0% to 300%, step 10% | Enable Blurred Backgrounds (`aa_blur_enabled`) |
-| 11 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+| 11 | List Background Blur | `list_aa_blur_mult` | Slider | Not declared | Positions: 25%, 50%, 100%, 200%, 400% (labels “Less” … “More”) | List Background (`list_aa_blur_enabled`) |
+| 12 | List Background Details | `list_aa_blur_scale_mult` | Slider | Not declared | Positions: 25%, 50%, 100%, 200%, 400% (labels “Less” … “More”) | List Background (`list_aa_blur_enabled`) |
+| 13 | List Background Intensity | `list_aa_blur_intensity_mult` | Slider | Not declared | Positions: 50%, 75%, 100%, 150%, 200% (labels “Less” … “More”) | List Background (`list_aa_blur_enabled`) |
+| 14 | List Background Saturation | `list_aa_blur_saturation_mult` | Slider | Not declared | Positions: 50%, 75%, 100%, 150%, 200% (labels “Less” … “More”) | List Background (`list_aa_blur_enabled`) |
+| 15 | Restore Defaults | `restore_defaults` | Action | — | — | — |
 
 ## Entry details
 
-**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1038. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
 
 ### 1. Enable Blurred Backgrounds
 
@@ -144,7 +148,51 @@ Blurred album-art backgrounds and background gradients for the Player Screen, li
 - **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
 - **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
 
-### 11. Restore Defaults
+### 11. List Background Blur
+
+- **Key:** `list_aa_blur_mult`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** Not declared
+- **Range:** Positions: 25%, 50%, 100%, 200%, 400% (labels “Less” … “More”)
+- **Depends on:** List Background (`list_aa_blur_enabled`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** List appearance multiplier. The XML declares no default. The skin determines the starting appearance and the effective value requires observation.
+
+### 12. List Background Details
+
+- **Key:** `list_aa_blur_scale_mult`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** Not declared
+- **Range:** Positions: 25%, 50%, 100%, 200%, 400% (labels “Less” … “More”)
+- **Depends on:** List Background (`list_aa_blur_enabled`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** List appearance multiplier. The XML declares no default. The skin determines the starting appearance and the effective value requires observation.
+
+### 13. List Background Intensity
+
+- **Key:** `list_aa_blur_intensity_mult`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** Not declared
+- **Range:** Positions: 50%, 75%, 100%, 150%, 200% (labels “Less” … “More”)
+- **Depends on:** List Background (`list_aa_blur_enabled`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** List appearance multiplier. The XML declares no default. The skin determines the starting appearance and the effective value requires observation.
+
+### 14. List Background Saturation
+
+- **Key:** `list_aa_blur_saturation_mult`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** Not declared
+- **Range:** Positions: 50%, 75%, 100%, 150%, 200% (labels “Less” … “More”)
+- **Depends on:** List Background (`list_aa_blur_enabled`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** List appearance multiplier. The XML declares no default. The skin determines the starting appearance and the effective value requires observation.
+
+### 15. Restore Defaults
 
 - **Key:** `restore_defaults`
 - **Control:** Action (`Preference`)

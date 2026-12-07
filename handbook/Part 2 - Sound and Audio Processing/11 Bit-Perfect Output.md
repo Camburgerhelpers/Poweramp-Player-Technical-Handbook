@@ -3,9 +3,9 @@ title: "Bit-Perfect Output"
 chapter: 11
 part: "2 — Sound and Audio Processing"
 application: "Poweramp Player"
-apk_build: 1031
-edition: "v0.1.0-alpha.1"
-content_build_date: "2026-10-21"
+apk_build: 1038
+edition: "v0.1.0-alpha.2"
+content_build_date: "2026-12-05"
 release_prep_date: "2026-11-04"
 publication_status: "Unofficial community alpha — technical verification ongoing"
 affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
@@ -18,7 +18,7 @@ settings_screens:
 
 # 11. Bit-Perfect Output
 
-“Bit-perfect” means the samples that reach the DAC are identical to the samples decoded from the file: no gain change, no equalization, no resampling, no dither, no mixing. Poweramp build 1031 offers this as **Perfect Bit Perfect**, both as a global switch and per output. This chapter explains what it disables, what you still have to set up correctly around it, and how to check that it works.
+“Bit-perfect” means the samples that reach the DAC are identical to the samples decoded from the file: no gain change, no equalization, no resampling, no dither, no mixing. Poweramp build 1038 offers this as **Perfect Bit Perfect**, both as a global switch and per output. This chapter explains what it disables, what you still have to set up correctly around it, and how to check that it works.
 
 ## The settings
 
@@ -27,7 +27,7 @@ settings_screens:
 | Perfect Bit Perfect | `global_perfect_bit_perfect` | Switch | Not declared | — | — |
 | Perfect Bit Perfect <sup>non-persistent</sup> | `perfect_bit_perfect` | List | Not declared | Auto = `0`; Enable = `1`; Disable = `-1` | — |
 
-*Source: APK build 1031 settings XML — reference: [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+*Source: APK build 1038 settings XML — reference: [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
 
 
 APK description, paraphrased: a direct decoder-to-output route can send DSD tracks without EQ, other DSP, or software volume.
